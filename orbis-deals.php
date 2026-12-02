@@ -13,7 +13,7 @@
  * Description:       The Orbis Deals plugin extends your Orbis environment with the option to add deals.
  * Version:           1.0.0
  * Requires at least: 5.2
- * Requires PHP:      7.2
+ * Requires PHP:      7.4
  * Author:            Pronamic
  * Author URI:        https://www.pronamic.eu/
  * Text Domain:       orbis-deals

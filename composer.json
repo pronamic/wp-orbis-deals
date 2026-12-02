@@ -40,6 +40,6 @@
         "phpcbf": "vendor/bin/phpcbf"
     },
     "require": {
-        "automattic/jetpack-autoloader": "^3.0"
+        "automattic/jetpack-autoloader": "^6.0"
     }
 }
