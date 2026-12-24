@@ -106,22 +106,8 @@ final class AdminController {
 
 		$this->save_lines( $post_id );
 
-		if ( 'publish' === $post->post_status && $status_old !== $status_new ) {
-			/**
-			 * Fires when the status of a published deal changes from a specific status to another specific status.
-			 *
-			 * @param int $post_id Post ID.
-			 */
-			\do_action( 'orbis_deal_status_' . $status_old . '_to_' . $status_new, $post_id );
-
-			/**
-			 * Fires when the status of a published deal changes.
-			 *
-			 * @param int    $post_id    Post ID.
-			 * @param string $status_old Old status.
-			 * @param string $status_new New status.
-			 */
-			\do_action( 'orbis_deal_status_update', $post_id, $status_old, $status_new );
+		if ( 'publish' === $post->post_status ) {
+			StatusTransition::notify( $post_id, $status_old, $status_new );
 		}
 	}
 

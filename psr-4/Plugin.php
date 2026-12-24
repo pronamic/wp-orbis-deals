@@ -57,6 +57,8 @@ final class Plugin {
 		new RestController();
 		new TemplateController();
 
+		( new AbilitiesController() )->setup();
+
 		if ( \is_admin() ) {
 			new AdminController();
 		}
@@ -94,6 +96,7 @@ final class Plugin {
 					'editor',
 					'author',
 					'comments',
+					'revisions',
 				],
 				'has_archive'   => true,
 				'rewrite'       => [

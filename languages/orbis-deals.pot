@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-24T14:36:52+00:00\n"
+"POT-Creation-Date: 2026-12-24T14:48:12+00:00\n"
 "Project-Id-Version: Orbis Deals 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orbis-deals\n"
 "X-Domain: orbis-deals\n"
@@ -16,6 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: orbis-deals.php:11
+#: psr-4/AbilitiesController.php:62
 msgid "Orbis Deals"
 msgstr ""
 
@@ -44,16 +45,18 @@ msgid "Organization ID"
 msgstr ""
 
 #: admin/meta-box-deal-details.php:45
-#: psr-4/AdminController.php:196
+#: psr-4/AbilitiesController.php:907
+#: psr-4/AdminController.php:182
 #: templates/archive-orbis_deal.php:66
-#: templates/deal-details.php:95
+#: templates/deal-details.php:98
 msgid "Price"
 msgstr ""
 
 #: admin/meta-box-deal-details.php:53
-#: psr-4/AdminController.php:197
+#: psr-4/AbilitiesController.php:908
+#: psr-4/AdminController.php:183
 #: templates/archive-orbis_deal.php:67
-#: templates/deal-details.php:100
+#: templates/deal-details.php:103
 #: templates/search-form.php:117
 msgid "Status"
 msgstr ""
@@ -63,22 +66,25 @@ msgid "None"
 msgstr ""
 
 #: admin/meta-box-deal-details.php:82
-#: templates/deal-lines.php:90
+#: psr-4/AbilitiesController.php:959
+#: templates/deal-lines.php:93
 msgid "Annual"
 msgstr ""
 
 #: admin/meta-box-deal-details.php:83
-#: templates/deal-lines.php:94
+#: psr-4/AbilitiesController.php:960
+#: templates/deal-lines.php:97
 msgid "Monthly"
 msgstr ""
 
 #: admin/meta-box-deal-details.php:90
-#: templates/deal-lines.php:40
+#: templates/deal-lines.php:43
 msgid "Quantity"
 msgstr ""
 
 #: admin/meta-box-deal-details.php:91
-#: templates/deal-lines.php:39
+#: psr-4/AbilitiesController.php:905
+#: templates/deal-lines.php:42
 msgid "Description"
 msgstr ""
 
@@ -87,175 +93,469 @@ msgid "Link"
 msgstr ""
 
 #: admin/meta-box-deal-details.php:93
-#: templates/deal-lines.php:41
+#: templates/deal-lines.php:44
 msgid "Amount"
 msgstr ""
 
 #: admin/meta-box-deal-details.php:94
-#: templates/deal-lines.php:43
+#: templates/deal-lines.php:46
 msgid "Recurrence"
 msgstr ""
 
-#: psr-4/AdminController.php:40
-#: templates/deal-details.php:74
-msgid "Deal Details"
+#: psr-4/AbilitiesController.php:63
+msgid "Abilities for working with Orbis deals."
 msgstr ""
 
-#: psr-4/AdminController.php:194
+#: psr-4/AbilitiesController.php:79
+msgid "Post ID of the deal, the post_id in the orbis-deals/search output."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:84
+msgid "URL of the Orbis page of the deal, for example a link the user pasted."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:111
+msgid "Search deals"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:112
+msgid "Searches the published Orbis deals and returns the matching deals with their organization, price and status. Without a search term all deals are returned, newest first. Example: the open deals of an organization are status \"pending\" with the organization_post_id. Use orbis-deals/get for the full description, the deal lines and the connected organizations and persons of a deal, and orbis/search-comments for the comments of a deal."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:120
+msgid "Search term, matched against the title and description of the deal and the organization name."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:124
+msgid "Limit the results to pending, won or lost deals, or any deal."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:130
+msgid "Limit the results to deals of this organization: the post_id in the orbis-organizations/search output."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:135
+msgid "Sort the deals by creation date, modification date, title or price."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:141
+msgid "Sort order. Defaults to ascending for the title and descending for the dates and the price."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:146
+msgid "Maximum number of deals to return."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:153
+msgid "Page of results to return."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:181
+msgid "Get deal"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:182
+msgid "Returns a single published Orbis deal with the full description, the deal lines and the connected organizations and persons. Pass exactly one of post_id or url: a link to an Orbis deal page that the user pastes can be passed as url."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:199
+msgid "Create deal"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:200
+msgid "Creates an Orbis deal and publishes it immediately. Every call creates a new deal: use orbis-deals/search first to check that the deal does not exist yet. Look up the organization with orbis-organizations/search and pass its post_id as organization_post_id. Only pass the details the user gave, do not make up a price or deal lines. A comment with the details is added to the deal, with the AI provider and model. AI assistants must always pass their AI provider and model in the ai input."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:225
+msgid "Update deal"
+msgstr ""
+
+#: psr-4/AbilitiesController.php:226
+msgid "Updates a published Orbis deal, for example to mark it as won or lost. Pass exactly one of post_id or url. Only the fields in the input are changed, so only pass the fields the user asked to change. Get the deal with orbis-deals/get first and pass its modified as expected_modified. The deal lines are replaced as a whole, so also pass the lines that stay the same. A comment with the old and new values is added to the deal, with the AI provider and model. AI assistants must always pass their AI provider and model in the ai input."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:234
+msgid "The modified date from orbis-deals/get. The update is refused when there was a change in the meantime."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:267
+msgid "Media type of the link target, for example \"text/html\"."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:289
+msgid "HAL links of the deal. Each link has an href and a title that describes what the link is for."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:299
+msgid "Description of the deal. In orbis-deals/search results this is shortened to a plain text excerpt without markup."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:303
+msgid "Organization of the deal, null if not set."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:307
+msgid "ID of the organization in the Orbis organizations table."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:316
+msgid "Currency of the price and the amounts of the deal lines."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:320
+msgid "Price of the deal, null if not set. The price is entered separately and can differ from the total of the deal lines."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:324
+msgid "Status of the deal: pending, won or lost. Null if not set."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:332
+msgid "Lines of the deal. Not included in orbis-deals/search results."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:341
+msgid "Amount per unit."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:348
+msgid "Organizations connected to the deal, in addition to the organization of the deal. Not included in orbis-deals/search results."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:351
+msgid "Persons connected to the deal. Not included in orbis-deals/search results."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:366
+msgid "Title of the deal."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:371
+msgid "Description of the deal. It can contain HTML. It replaces the whole description, an empty string clears it."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:375
+msgid "Organization of the deal: the post_id in the orbis-organizations/search output. Null removes the organization."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:380
+msgid "Price of the deal in euros, rounded to 2 decimals. Null clears the price."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:385
+msgid "Status of the deal: pending, won or lost."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:390
+msgid "All lines of the deal, shown as a table below the description. An empty list removes all lines."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:397
+#: psr-4/RestController.php:68
+msgid "Quantity."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:402
+#: psr-4/RestController.php:73
+msgid "Description."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:407
+msgid "URL of a page with more information, the description links to it."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:411
+msgid "Amount per unit in euros, rounded to 2 decimals."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:416
+msgid "Whether the amount is charged once (none), every year (annual) or every month (monthly)."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:629
+msgid "Deal created."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:659
+msgid "You are not allowed to edit this deal."
+msgstr ""
+
+#. translators: 1: expected modification date, 2: current modification date
+#: psr-4/AbilitiesController.php:669
+#, php-format
+msgid "There was a change after %1$s (last change: %2$s). Get the current version again and apply the change to that version."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:684
+msgid "No fields to update, pass at least one field."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:733
+msgid "Deal updated."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:755
+msgid "The title of the deal is required."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:772
+msgid "Organization not found, pass the post_id from the orbis-organizations/search output as organization_post_id."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:789
+msgid "Unknown deal status."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:836
+msgid "The link of a deal line must be a valid http or https URL."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:904
+#: psr-4/AdminController.php:180
 #: templates/archive-orbis_deal.php:65
 #: templates/search-form.php:46
 msgid "Title"
 msgstr ""
 
-#: psr-4/AdminController.php:195
-#: psr-4/Plugin.php:133
+#: psr-4/AbilitiesController.php:906
+#: psr-4/AdminController.php:181
+#: psr-4/Plugin.php:136
 #: templates/archive-orbis_deal.php:64
-#: templates/deal-details.php:79
+#: templates/deal-details.php:82
 msgid "Organization"
 msgstr ""
 
-#: psr-4/AdminController.php:198
+#: psr-4/AbilitiesController.php:909
+msgid "Deal Lines"
+msgstr ""
+
+#. translators: %d: post ID
+#: psr-4/AbilitiesController.php:991
+#, php-format
+msgid "Deal %d was saved, but it could not be retrieved. Do not repeat the change."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:1013
+msgid "Pass exactly one of post_id or url."
+msgstr ""
+
+#. translators: %s: post ID or URL
+#: psr-4/AbilitiesController.php:1030
+#, php-format
+msgid "Deal %s not found."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:1083
+msgid "Orbis page of this deal. Show this link to the user so they can open the deal directly."
+msgstr ""
+
+#: psr-4/AbilitiesController.php:1093
+msgid "WordPress admin page to edit this deal."
+msgstr ""
+
+#: psr-4/AdminController.php:40
+#: templates/deal-details.php:77
+msgid "Deal Details"
+msgstr ""
+
+#: psr-4/AdminController.php:184
 #: templates/archive-orbis_deal.php:68
 #: templates/search-form.php:51
 msgid "Author"
 msgstr ""
 
-#: psr-4/AdminController.php:199
+#: psr-4/AdminController.php:185
 msgid "Comments"
 msgstr ""
 
-#: psr-4/AdminController.php:200
+#: psr-4/AdminController.php:186
 #: templates/archive-orbis_deal.php:63
 msgid "Date"
 msgstr ""
 
-#: psr-4/Plugin.php:74
-#: psr-4/Plugin.php:87
-#: psr-4/Plugin.php:129
-#: psr-4/Plugin.php:151
-msgid "Deals"
+#: psr-4/AuditTrail.php:37
+msgid "Optional explanation of the change, for example the reason. It is added to the comment that logs the change."
+msgstr ""
+
+#: psr-4/AuditTrail.php:41
+msgid "The AI provider and model that made this change. AI assistants must always provide this, with the exact provider and model they run on, so that it is clear which changes were made by which AI model."
+msgstr ""
+
+#: psr-4/AuditTrail.php:46
+msgid "ID of the AI provider, for example \"anthropic\", \"openai\" or \"google\"."
+msgstr ""
+
+#: psr-4/AuditTrail.php:51
+msgid "Name of the AI provider, for example \"Anthropic\", \"OpenAI\" or \"Google\"."
+msgstr ""
+
+#: psr-4/AuditTrail.php:55
+msgid "ID of the AI model, for example \"claude-opus-4-1\", \"gpt-5\" or \"gemini-2.5-pro\"."
+msgstr ""
+
+#: psr-4/AuditTrail.php:60
+msgid "Name of the AI model, for example \"Claude Opus 4.1\", \"GPT-5\" or \"Gemini 2.5 Pro\"."
+msgstr ""
+
+#: psr-4/AuditTrail.php:76
+msgid "The comment that logs the change, null if nothing changed."
+msgstr ""
+
+#: psr-4/AuditTrail.php:118
+msgid "The AI provider and model are required: pass the provider_id and model_id of the exact AI provider and model you run on in the ai input."
+msgstr ""
+
+#. translators: 1: field label, 2: old value, 3: new value
+#: psr-4/AuditTrail.php:137
+#, php-format
+msgid "%1$s: %2$s → %3$s"
+msgstr ""
+
+#. translators: %s: field label
+#: psr-4/AuditTrail.php:155
+#, php-format
+msgid "%s: changed"
+msgstr ""
+
+#. translators: 1: field label, 2: value
+#: psr-4/AuditTrail.php:170
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %d: post ID
+#: psr-4/AuditTrail.php:219
+#, php-format
+msgid "The change of post %d was saved, but the comment that logs the change could not be added. Do not repeat the change."
 msgstr ""
 
 #: psr-4/Plugin.php:76
+#: psr-4/Plugin.php:89
+#: psr-4/Plugin.php:132
+#: psr-4/Plugin.php:154
+msgid "Deals"
+msgstr ""
+
+#: psr-4/Plugin.php:78
 msgctxt "post type general name"
 msgid "Deals"
 msgstr ""
 
-#: psr-4/Plugin.php:77
+#: psr-4/Plugin.php:79
 msgctxt "post type singular name"
 msgid "Deal"
 msgstr ""
 
-#: psr-4/Plugin.php:78
+#: psr-4/Plugin.php:80
 msgid "Add New"
 msgstr ""
 
-#: psr-4/Plugin.php:79
-#: psr-4/Plugin.php:118
+#: psr-4/Plugin.php:81
+#: psr-4/Plugin.php:121
 msgid "Add New Deal"
 msgstr ""
 
-#: psr-4/Plugin.php:80
+#: psr-4/Plugin.php:82
 msgid "Edit Deal"
 msgstr ""
 
-#: psr-4/Plugin.php:81
-#: psr-4/Plugin.php:117
+#: psr-4/Plugin.php:83
+#: psr-4/Plugin.php:120
 msgid "New Deal"
 msgstr ""
 
-#: psr-4/Plugin.php:82
+#: psr-4/Plugin.php:84
 msgid "View Deal"
 msgstr ""
 
-#: psr-4/Plugin.php:83
+#: psr-4/Plugin.php:85
 msgid "Search Deals"
 msgstr ""
 
-#: psr-4/Plugin.php:84
+#: psr-4/Plugin.php:86
 msgid "No deals found"
 msgstr ""
 
-#: psr-4/Plugin.php:85
+#: psr-4/Plugin.php:87
 msgid "No deals found in Trash"
 msgstr ""
 
-#: psr-4/Plugin.php:86
+#: psr-4/Plugin.php:88
 msgid "Parent Deals:"
 msgstr ""
 
-#: psr-4/Plugin.php:100
+#: psr-4/Plugin.php:103
 msgctxt "slug"
 msgid "deals"
 msgstr ""
 
-#: psr-4/Plugin.php:113
+#: psr-4/Plugin.php:116
 msgid "Deal"
 msgstr ""
 
-#: psr-4/Plugin.php:114
+#: psr-4/Plugin.php:117
 msgid "Search deal"
 msgstr ""
 
-#: psr-4/Plugin.php:115
+#: psr-4/Plugin.php:118
 msgid "No deals found."
 msgstr ""
 
-#: psr-4/Plugin.php:116
+#: psr-4/Plugin.php:119
 msgid "Add Deal"
 msgstr ""
 
-#: psr-4/Plugin.php:128
-#: templates/deal-details.php:112
+#: psr-4/Plugin.php:131
+#: templates/deal-details.php:115
 msgid "Organizations"
 msgstr ""
 
-#: psr-4/Plugin.php:134
+#: psr-4/Plugin.php:137
 msgid "Search organization"
 msgstr ""
 
-#: psr-4/Plugin.php:135
+#: psr-4/Plugin.php:138
 msgid "No organizations found."
 msgstr ""
 
-#: psr-4/Plugin.php:136
+#: psr-4/Plugin.php:139
 msgid "Add Organization"
 msgstr ""
 
-#: psr-4/Plugin.php:137
+#: psr-4/Plugin.php:140
 msgid "New Organization"
 msgstr ""
 
-#: psr-4/Plugin.php:138
+#: psr-4/Plugin.php:141
 msgid "Add New Organization"
 msgstr ""
 
-#: psr-4/Plugin.php:150
-#: templates/deal-details.php:132
+#: psr-4/Plugin.php:153
+#: templates/deal-details.php:135
 msgid "Persons"
 msgstr ""
 
-#: psr-4/Plugin.php:155
+#: psr-4/Plugin.php:158
 msgid "Person"
 msgstr ""
 
-#: psr-4/Plugin.php:156
+#: psr-4/Plugin.php:159
 msgid "Search person"
 msgstr ""
 
-#: psr-4/Plugin.php:157
+#: psr-4/Plugin.php:160
 msgid "No persons found."
 msgstr ""
 
-#: psr-4/Plugin.php:158
+#: psr-4/Plugin.php:161
 msgid "Add Person"
 msgstr ""
 
-#: psr-4/Plugin.php:159
+#: psr-4/Plugin.php:162
 msgid "New Person"
 msgstr ""
 
-#: psr-4/Plugin.php:160
+#: psr-4/Plugin.php:163
 msgid "Add New Person"
 msgstr ""
 
@@ -266,14 +566,6 @@ msgstr ""
 
 #: psr-4/RestController.php:62
 msgid "Contains the deal lines."
-msgstr ""
-
-#: psr-4/RestController.php:68
-msgid "Quantity."
-msgstr ""
-
-#: psr-4/RestController.php:73
-msgid "Description."
 msgstr ""
 
 #: psr-4/RestController.php:78
@@ -310,16 +602,16 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: templates/deal-details.php:90
-#: templates/deal-details.php:92
+#: templates/deal-details.php:93
+#: templates/deal-details.php:95
 msgid "Agreement Form"
 msgstr ""
 
-#: templates/deal-lines.php:42
+#: templates/deal-lines.php:45
 msgid "Total"
 msgstr ""
 
-#: templates/deal-lines.php:98
+#: templates/deal-lines.php:101
 msgid "One-time"
 msgstr ""
 

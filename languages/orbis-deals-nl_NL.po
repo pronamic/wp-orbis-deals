@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Pronamic <info@pronamic.nl>\n"
 "Last-Translator: Remco Tolsma <info@remcotolsma.nl>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-24T14:36:53+00:00\n"
+"PO-Revision-Date: 2026-12-24T14:48:12+00:00\n"
 "POT-Creation-Date: 2023-10-13T09:16:49+00:00\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: Orbis Deals\n"
@@ -19,6 +19,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: orbis-deals.php:11
+#: psr-4/AbilitiesController.php:62
 msgid "Orbis Deals"
 msgstr ""
 
@@ -47,16 +48,18 @@ msgid "Organization ID"
 msgstr "Organisatie-ID"
 
 #: admin/meta-box-deal-details.php:45
-#: psr-4/AdminController.php:196
+#: psr-4/AbilitiesController.php:907
+#: psr-4/AdminController.php:182
 #: templates/archive-orbis_deal.php:66
-#: templates/deal-details.php:95
+#: templates/deal-details.php:98
 msgid "Price"
 msgstr "Prijs"
 
 #: admin/meta-box-deal-details.php:53
-#: psr-4/AdminController.php:197
+#: psr-4/AbilitiesController.php:908
+#: psr-4/AdminController.php:183
 #: templates/archive-orbis_deal.php:67
-#: templates/deal-details.php:100
+#: templates/deal-details.php:103
 #: templates/search-form.php:117
 msgid "Status"
 msgstr "Status"
@@ -66,22 +69,25 @@ msgid "None"
 msgstr "Geen"
 
 #: admin/meta-box-deal-details.php:82
-#: templates/deal-lines.php:90
+#: psr-4/AbilitiesController.php:959
+#: templates/deal-lines.php:93
 msgid "Annual"
 msgstr "Jaarlijks"
 
 #: admin/meta-box-deal-details.php:83
-#: templates/deal-lines.php:94
+#: psr-4/AbilitiesController.php:960
+#: templates/deal-lines.php:97
 msgid "Monthly"
 msgstr "Maandelijks"
 
 #: admin/meta-box-deal-details.php:90
-#: templates/deal-lines.php:40
+#: templates/deal-lines.php:43
 msgid "Quantity"
 msgstr "Aantal"
 
 #: admin/meta-box-deal-details.php:91
-#: templates/deal-lines.php:39
+#: psr-4/AbilitiesController.php:905
+#: templates/deal-lines.php:42
 msgid "Description"
 msgstr "Beschrijving"
 
@@ -90,175 +96,469 @@ msgid "Link"
 msgstr "Link"
 
 #: admin/meta-box-deal-details.php:93
-#: templates/deal-lines.php:41
+#: templates/deal-lines.php:44
 msgid "Amount"
 msgstr "Bedrag"
 
 #: admin/meta-box-deal-details.php:94
-#: templates/deal-lines.php:43
+#: templates/deal-lines.php:46
 msgid "Recurrence"
 msgstr "Herhaling"
 
-#: psr-4/AdminController.php:40
-#: templates/deal-details.php:74
-msgid "Deal Details"
-msgstr "Deal details"
+#: psr-4/AbilitiesController.php:63
+msgid "Abilities for working with Orbis deals."
+msgstr "Abilities voor het werken met Orbis-deals."
 
-#: psr-4/AdminController.php:194
+#: psr-4/AbilitiesController.php:79
+msgid "Post ID of the deal, the post_id in the orbis-deals/search output."
+msgstr "Bericht-ID van de deal, de post_id in de uitvoer van orbis-deals/search."
+
+#: psr-4/AbilitiesController.php:84
+msgid "URL of the Orbis page of the deal, for example a link the user pasted."
+msgstr "URL van de Orbis-pagina van de deal, bijvoorbeeld een link die de gebruiker heeft geplakt."
+
+#: psr-4/AbilitiesController.php:111
+msgid "Search deals"
+msgstr "Deals zoeken"
+
+#: psr-4/AbilitiesController.php:112
+msgid "Searches the published Orbis deals and returns the matching deals with their organization, price and status. Without a search term all deals are returned, newest first. Example: the open deals of an organization are status \"pending\" with the organization_post_id. Use orbis-deals/get for the full description, the deal lines and the connected organizations and persons of a deal, and orbis/search-comments for the comments of a deal."
+msgstr "Doorzoekt de gepubliceerde Orbis-deals en geeft de gevonden deals terug met hun organisatie, prijs en status. Zonder zoekterm worden alle deals teruggegeven, de nieuwste eerst. Voorbeeld: de openstaande deals van een organisatie zijn status \"pending\" met de organization_post_id. Gebruik orbis-deals/get voor de volledige beschrijving, de dealregels en de gekoppelde organisaties en personen van een deal, en orbis/search-comments voor de reacties op een deal."
+
+#: psr-4/AbilitiesController.php:120
+msgid "Search term, matched against the title and description of the deal and the organization name."
+msgstr "Zoekterm, wordt gezocht in de titel en beschrijving van de deal en de naam van de organisatie."
+
+#: psr-4/AbilitiesController.php:124
+msgid "Limit the results to pending, won or lost deals, or any deal."
+msgstr "Beperk de resultaten tot deals in afwachting (pending), gewonnen (won) of verloren (lost) deals, of alle deals (any)."
+
+#: psr-4/AbilitiesController.php:130
+msgid "Limit the results to deals of this organization: the post_id in the orbis-organizations/search output."
+msgstr "Beperk de resultaten tot deals van deze organisatie: de post_id in de uitvoer van orbis-organizations/search."
+
+#: psr-4/AbilitiesController.php:135
+msgid "Sort the deals by creation date, modification date, title or price."
+msgstr "Sorteer de deals op aanmaakdatum, wijzigingsdatum, titel of prijs."
+
+#: psr-4/AbilitiesController.php:141
+msgid "Sort order. Defaults to ascending for the title and descending for the dates and the price."
+msgstr "Sorteervolgorde. Standaard oplopend voor de titel en aflopend voor de datums en de prijs."
+
+#: psr-4/AbilitiesController.php:146
+msgid "Maximum number of deals to return."
+msgstr "Maximaal aantal deals om terug te geven."
+
+#: psr-4/AbilitiesController.php:153
+msgid "Page of results to return."
+msgstr "Pagina met resultaten om terug te geven."
+
+#: psr-4/AbilitiesController.php:181
+msgid "Get deal"
+msgstr "Deal ophalen"
+
+#: psr-4/AbilitiesController.php:182
+msgid "Returns a single published Orbis deal with the full description, the deal lines and the connected organizations and persons. Pass exactly one of post_id or url: a link to an Orbis deal page that the user pastes can be passed as url."
+msgstr "Geeft één gepubliceerde Orbis-deal terug met de volledige beschrijving, de dealregels en de gekoppelde organisaties en personen. Geef precies één van post_id of url mee: een link naar een Orbis-dealpagina die de gebruiker plakt, kan als url worden meegegeven."
+
+#: psr-4/AbilitiesController.php:199
+msgid "Create deal"
+msgstr "Deal aanmaken"
+
+#: psr-4/AbilitiesController.php:200
+msgid "Creates an Orbis deal and publishes it immediately. Every call creates a new deal: use orbis-deals/search first to check that the deal does not exist yet. Look up the organization with orbis-organizations/search and pass its post_id as organization_post_id. Only pass the details the user gave, do not make up a price or deal lines. A comment with the details is added to the deal, with the AI provider and model. AI assistants must always pass their AI provider and model in the ai input."
+msgstr "Maakt een Orbis-deal aan en publiceert deze direct. Elke aanroep maakt een nieuwe deal aan: gebruik eerst orbis-deals/search om te controleren dat de deal nog niet bestaat. Zoek de organisatie op met orbis-organizations/search en geef de post_id mee als organization_post_id. Geef alleen de gegevens mee die de gebruiker heeft opgegeven, verzin geen prijs of dealregels. Aan de deal wordt een reactie met de gegevens toegevoegd, met de AI-provider en het AI-model. AI-assistenten moeten altijd hun AI-provider en -model meegeven in de ai-invoer."
+
+#: psr-4/AbilitiesController.php:225
+msgid "Update deal"
+msgstr "Deal bijwerken"
+
+#: psr-4/AbilitiesController.php:226
+msgid "Updates a published Orbis deal, for example to mark it as won or lost. Pass exactly one of post_id or url. Only the fields in the input are changed, so only pass the fields the user asked to change. Get the deal with orbis-deals/get first and pass its modified as expected_modified. The deal lines are replaced as a whole, so also pass the lines that stay the same. A comment with the old and new values is added to the deal, with the AI provider and model. AI assistants must always pass their AI provider and model in the ai input."
+msgstr "Wijzigt een gepubliceerde Orbis-deal, bijvoorbeeld om deze als gewonnen of verloren te markeren. Geef precies één van post_id of url mee. Alleen de velden in de invoer worden gewijzigd, geef dus alleen de velden mee die de gebruiker wil wijzigen. Haal de deal eerst op met orbis-deals/get en geef de modified mee als expected_modified. De dealregels worden als geheel vervangen, geef dus ook de regels mee die gelijk blijven. Aan de deal wordt een reactie toegevoegd met de oude en nieuwe waarden, met de AI-provider en het AI-model. AI-assistenten moeten altijd hun AI-provider en -model meegeven in de ai-invoer."
+
+#: psr-4/AbilitiesController.php:234
+msgid "The modified date from orbis-deals/get. The update is refused when there was a change in the meantime."
+msgstr "De wijzigingsdatum (modified) uit orbis-deals/get. De wijziging wordt geweigerd als er in de tussentijd iets is gewijzigd."
+
+#: psr-4/AbilitiesController.php:267
+msgid "Media type of the link target, for example \"text/html\"."
+msgstr "Mediatype van het doel van de link, bijvoorbeeld \"text/html\"."
+
+#: psr-4/AbilitiesController.php:289
+msgid "HAL links of the deal. Each link has an href and a title that describes what the link is for."
+msgstr "HAL-links van de deal. Elke link heeft een href en een title die beschrijft waarvoor de link is."
+
+#: psr-4/AbilitiesController.php:299
+msgid "Description of the deal. In orbis-deals/search results this is shortened to a plain text excerpt without markup."
+msgstr "Beschrijving van de deal. In de resultaten van orbis-deals/search is dit ingekort tot een samenvatting in platte tekst zonder opmaak."
+
+#: psr-4/AbilitiesController.php:303
+msgid "Organization of the deal, null if not set."
+msgstr "Organisatie van de deal, null indien niet ingesteld."
+
+#: psr-4/AbilitiesController.php:307
+msgid "ID of the organization in the Orbis organizations table."
+msgstr "ID van de organisatie in de Orbis-organisatietabel."
+
+#: psr-4/AbilitiesController.php:316
+msgid "Currency of the price and the amounts of the deal lines."
+msgstr "Valuta van de prijs en de bedragen van de dealregels."
+
+#: psr-4/AbilitiesController.php:320
+msgid "Price of the deal, null if not set. The price is entered separately and can differ from the total of the deal lines."
+msgstr "Prijs van de deal, null indien niet ingesteld. De prijs wordt apart ingevoerd en kan afwijken van het totaal van de dealregels."
+
+#: psr-4/AbilitiesController.php:324
+msgid "Status of the deal: pending, won or lost. Null if not set."
+msgstr "Status van de deal: pending, won of lost. Null indien niet ingesteld."
+
+#: psr-4/AbilitiesController.php:332
+msgid "Lines of the deal. Not included in orbis-deals/search results."
+msgstr "Regels van de deal. Niet opgenomen in de resultaten van orbis-deals/search."
+
+#: psr-4/AbilitiesController.php:341
+msgid "Amount per unit."
+msgstr "Bedrag per stuk."
+
+#: psr-4/AbilitiesController.php:348
+msgid "Organizations connected to the deal, in addition to the organization of the deal. Not included in orbis-deals/search results."
+msgstr "Organisaties die aan de deal zijn gekoppeld, naast de organisatie van de deal. Niet opgenomen in de resultaten van orbis-deals/search."
+
+#: psr-4/AbilitiesController.php:351
+msgid "Persons connected to the deal. Not included in orbis-deals/search results."
+msgstr "Personen die aan de deal zijn gekoppeld. Niet opgenomen in de resultaten van orbis-deals/search."
+
+#: psr-4/AbilitiesController.php:366
+msgid "Title of the deal."
+msgstr "Titel van de deal."
+
+#: psr-4/AbilitiesController.php:371
+msgid "Description of the deal. It can contain HTML. It replaces the whole description, an empty string clears it."
+msgstr "Beschrijving van de deal. Deze kan HTML bevatten. De hele beschrijving wordt vervangen, een lege tekst wist de beschrijving."
+
+#: psr-4/AbilitiesController.php:375
+msgid "Organization of the deal: the post_id in the orbis-organizations/search output. Null removes the organization."
+msgstr "Organisatie van de deal: de post_id in de uitvoer van orbis-organizations/search. Null verwijdert de organisatie."
+
+#: psr-4/AbilitiesController.php:380
+msgid "Price of the deal in euros, rounded to 2 decimals. Null clears the price."
+msgstr "Prijs van de deal in euro's, afgerond op 2 decimalen. Null wist de prijs."
+
+#: psr-4/AbilitiesController.php:385
+msgid "Status of the deal: pending, won or lost."
+msgstr "Status van de deal: pending, won of lost."
+
+#: psr-4/AbilitiesController.php:390
+msgid "All lines of the deal, shown as a table below the description. An empty list removes all lines."
+msgstr "Alle regels van de deal, weergegeven als tabel onder de beschrijving. Een lege lijst verwijdert alle regels."
+
+#: psr-4/AbilitiesController.php:397
+#: psr-4/RestController.php:68
+msgid "Quantity."
+msgstr "Aantal."
+
+#: psr-4/AbilitiesController.php:402
+#: psr-4/RestController.php:73
+msgid "Description."
+msgstr "Beschrijving."
+
+#: psr-4/AbilitiesController.php:407
+msgid "URL of a page with more information, the description links to it."
+msgstr "URL van een pagina met meer informatie, de beschrijving linkt ernaartoe."
+
+#: psr-4/AbilitiesController.php:411
+msgid "Amount per unit in euros, rounded to 2 decimals."
+msgstr "Bedrag per stuk in euro's, afgerond op 2 decimalen."
+
+#: psr-4/AbilitiesController.php:416
+msgid "Whether the amount is charged once (none), every year (annual) or every month (monthly)."
+msgstr "Of het bedrag eenmalig (none), jaarlijks (annual) of maandelijks (monthly) in rekening wordt gebracht."
+
+#: psr-4/AbilitiesController.php:629
+msgid "Deal created."
+msgstr "Deal aangemaakt."
+
+#: psr-4/AbilitiesController.php:659
+msgid "You are not allowed to edit this deal."
+msgstr "Je mag deze deal niet bewerken."
+
+#. translators: 1: expected modification date, 2: current modification date
+#: psr-4/AbilitiesController.php:669
+#, php-format
+msgid "There was a change after %1$s (last change: %2$s). Get the current version again and apply the change to that version."
+msgstr "Er was een wijziging na %1$s (laatste wijziging: %2$s). Haal de huidige versie opnieuw op en pas de wijziging toe op die versie."
+
+#: psr-4/AbilitiesController.php:684
+msgid "No fields to update, pass at least one field."
+msgstr "Geen velden om te wijzigen, geef minstens één veld mee."
+
+#: psr-4/AbilitiesController.php:733
+msgid "Deal updated."
+msgstr "Deal bijgewerkt."
+
+#: psr-4/AbilitiesController.php:755
+msgid "The title of the deal is required."
+msgstr "De titel van de deal is verplicht."
+
+#: psr-4/AbilitiesController.php:772
+msgid "Organization not found, pass the post_id from the orbis-organizations/search output as organization_post_id."
+msgstr "Organisatie niet gevonden, geef de post_id uit de uitvoer van orbis-organizations/search mee als organization_post_id."
+
+#: psr-4/AbilitiesController.php:789
+msgid "Unknown deal status."
+msgstr "Onbekende dealstatus."
+
+#: psr-4/AbilitiesController.php:836
+msgid "The link of a deal line must be a valid http or https URL."
+msgstr "De link van een dealregel moet een geldige http- of https-URL zijn."
+
+#: psr-4/AbilitiesController.php:904
+#: psr-4/AdminController.php:180
 #: templates/archive-orbis_deal.php:65
 #: templates/search-form.php:46
 msgid "Title"
 msgstr "Titel"
 
-#: psr-4/AdminController.php:195
-#: psr-4/Plugin.php:133
+#: psr-4/AbilitiesController.php:906
+#: psr-4/AdminController.php:181
+#: psr-4/Plugin.php:136
 #: templates/archive-orbis_deal.php:64
-#: templates/deal-details.php:79
+#: templates/deal-details.php:82
 msgid "Organization"
 msgstr "Organisatie"
 
-#: psr-4/AdminController.php:198
+#: psr-4/AbilitiesController.php:909
+msgid "Deal Lines"
+msgstr "Dealregels"
+
+#. translators: %d: post ID
+#: psr-4/AbilitiesController.php:991
+#, php-format
+msgid "Deal %d was saved, but it could not be retrieved. Do not repeat the change."
+msgstr "Deal %d is opgeslagen, maar kon niet worden opgehaald. Herhaal de wijziging niet."
+
+#: psr-4/AbilitiesController.php:1013
+msgid "Pass exactly one of post_id or url."
+msgstr "Geef precies één van post_id of url mee."
+
+#. translators: %s: post ID or URL
+#: psr-4/AbilitiesController.php:1030
+#, php-format
+msgid "Deal %s not found."
+msgstr "Deal %s niet gevonden."
+
+#: psr-4/AbilitiesController.php:1083
+msgid "Orbis page of this deal. Show this link to the user so they can open the deal directly."
+msgstr "Orbis-pagina van deze deal. Toon deze link aan de gebruiker, zodat die de deal direct kan openen."
+
+#: psr-4/AbilitiesController.php:1093
+msgid "WordPress admin page to edit this deal."
+msgstr "WordPress-beheerpagina om deze deal te bewerken."
+
+#: psr-4/AdminController.php:40
+#: templates/deal-details.php:77
+msgid "Deal Details"
+msgstr "Deal details"
+
+#: psr-4/AdminController.php:184
 #: templates/archive-orbis_deal.php:68
 #: templates/search-form.php:51
 msgid "Author"
 msgstr "Auteur"
 
-#: psr-4/AdminController.php:199
+#: psr-4/AdminController.php:185
 msgid "Comments"
 msgstr "Reacties"
 
-#: psr-4/AdminController.php:200
+#: psr-4/AdminController.php:186
 #: templates/archive-orbis_deal.php:63
 msgid "Date"
 msgstr "Datum"
 
-#: psr-4/Plugin.php:74
-#: psr-4/Plugin.php:87
-#: psr-4/Plugin.php:129
-#: psr-4/Plugin.php:151
+#: psr-4/AuditTrail.php:37
+msgid "Optional explanation of the change, for example the reason. It is added to the comment that logs the change."
+msgstr "Optionele toelichting op de wijziging, bijvoorbeeld de reden. De toelichting wordt toegevoegd aan de reactie die de wijziging vastlegt."
+
+#: psr-4/AuditTrail.php:41
+msgid "The AI provider and model that made this change. AI assistants must always provide this, with the exact provider and model they run on, so that it is clear which changes were made by which AI model."
+msgstr "De AI-provider en het AI-model waarmee deze wijziging is gemaakt. AI-assistenten moeten dit altijd meegeven, met de exacte provider en het exacte model waarop ze draaien, zodat duidelijk is welke wijzigingen door welk AI-model zijn gemaakt."
+
+#: psr-4/AuditTrail.php:46
+msgid "ID of the AI provider, for example \"anthropic\", \"openai\" or \"google\"."
+msgstr "ID van de AI-provider, bijvoorbeeld \"anthropic\", \"openai\" of \"google\"."
+
+#: psr-4/AuditTrail.php:51
+msgid "Name of the AI provider, for example \"Anthropic\", \"OpenAI\" or \"Google\"."
+msgstr "Naam van de AI-provider, bijvoorbeeld \"Anthropic\", \"OpenAI\" of \"Google\"."
+
+#: psr-4/AuditTrail.php:55
+msgid "ID of the AI model, for example \"claude-opus-4-1\", \"gpt-5\" or \"gemini-2.5-pro\"."
+msgstr "ID van het AI-model, bijvoorbeeld \"claude-opus-4-1\", \"gpt-5\" of \"gemini-2.5-pro\"."
+
+#: psr-4/AuditTrail.php:60
+msgid "Name of the AI model, for example \"Claude Opus 4.1\", \"GPT-5\" or \"Gemini 2.5 Pro\"."
+msgstr "Naam van het AI-model, bijvoorbeeld \"Claude Opus 4.1\", \"GPT-5\" of \"Gemini 2.5 Pro\"."
+
+#: psr-4/AuditTrail.php:76
+msgid "The comment that logs the change, null if nothing changed."
+msgstr "De reactie die de wijziging vastlegt, null als er niets is gewijzigd."
+
+#: psr-4/AuditTrail.php:118
+msgid "The AI provider and model are required: pass the provider_id and model_id of the exact AI provider and model you run on in the ai input."
+msgstr "De AI-provider en het AI-model zijn verplicht: geef de provider_id en model_id van de exacte AI-provider en het exacte AI-model waarop je draait mee in de ai-invoer."
+
+#. translators: 1: field label, 2: old value, 3: new value
+#: psr-4/AuditTrail.php:137
+#, php-format
+msgid "%1$s: %2$s → %3$s"
+msgstr "%1$s: %2$s → %3$s"
+
+#. translators: %s: field label
+#: psr-4/AuditTrail.php:155
+#, php-format
+msgid "%s: changed"
+msgstr "%s: gewijzigd"
+
+#. translators: 1: field label, 2: value
+#: psr-4/AuditTrail.php:170
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+#. translators: %d: post ID
+#: psr-4/AuditTrail.php:219
+#, php-format
+msgid "The change of post %d was saved, but the comment that logs the change could not be added. Do not repeat the change."
+msgstr "De wijziging van bericht %d is opgeslagen, maar de reactie die de wijziging vastlegt kon niet worden toegevoegd. Voer de wijziging niet opnieuw uit."
+
+#: psr-4/Plugin.php:76
+#: psr-4/Plugin.php:89
+#: psr-4/Plugin.php:132
+#: psr-4/Plugin.php:154
 msgid "Deals"
 msgstr "Deals"
 
-#: psr-4/Plugin.php:76
+#: psr-4/Plugin.php:78
 msgctxt "post type general name"
 msgid "Deals"
 msgstr "Deals"
 
-#: psr-4/Plugin.php:77
+#: psr-4/Plugin.php:79
 msgctxt "post type singular name"
 msgid "Deal"
 msgstr "Deal"
 
-#: psr-4/Plugin.php:78
+#: psr-4/Plugin.php:80
 msgid "Add New"
 msgstr "Nieuwe deal"
 
-#: psr-4/Plugin.php:79
-#: psr-4/Plugin.php:118
+#: psr-4/Plugin.php:81
+#: psr-4/Plugin.php:121
 msgid "Add New Deal"
 msgstr "Nieuwe deal toevoegen"
 
-#: psr-4/Plugin.php:80
+#: psr-4/Plugin.php:82
 msgid "Edit Deal"
 msgstr "Deal bewerken"
 
-#: psr-4/Plugin.php:81
-#: psr-4/Plugin.php:117
+#: psr-4/Plugin.php:83
+#: psr-4/Plugin.php:120
 msgid "New Deal"
 msgstr "Nieuwe deal"
 
-#: psr-4/Plugin.php:82
+#: psr-4/Plugin.php:84
 msgid "View Deal"
 msgstr "Deal bekijken"
 
-#: psr-4/Plugin.php:83
+#: psr-4/Plugin.php:85
 msgid "Search Deals"
 msgstr "Deals zoeken"
 
-#: psr-4/Plugin.php:84
+#: psr-4/Plugin.php:86
 msgid "No deals found"
 msgstr "Geen deals gevonden"
 
-#: psr-4/Plugin.php:85
+#: psr-4/Plugin.php:87
 msgid "No deals found in Trash"
 msgstr "Geen deals gevonden in de prullenbak"
 
-#: psr-4/Plugin.php:86
+#: psr-4/Plugin.php:88
 msgid "Parent Deals:"
 msgstr "Bovenliggende deal:"
 
-#: psr-4/Plugin.php:100
+#: psr-4/Plugin.php:103
 msgctxt "slug"
 msgid "deals"
 msgstr "deals"
 
-#: psr-4/Plugin.php:113
+#: psr-4/Plugin.php:116
 msgid "Deal"
 msgstr "Deal"
 
-#: psr-4/Plugin.php:114
+#: psr-4/Plugin.php:117
 msgid "Search deal"
 msgstr "Zoek deal"
 
-#: psr-4/Plugin.php:115
+#: psr-4/Plugin.php:118
 msgid "No deals found."
 msgstr "Geen deals gevonden."
 
-#: psr-4/Plugin.php:116
+#: psr-4/Plugin.php:119
 msgid "Add Deal"
 msgstr "Deal toevoegen"
 
-#: psr-4/Plugin.php:128
-#: templates/deal-details.php:112
+#: psr-4/Plugin.php:131
+#: templates/deal-details.php:115
 msgid "Organizations"
 msgstr "Organisaties"
 
-#: psr-4/Plugin.php:134
+#: psr-4/Plugin.php:137
 msgid "Search organization"
 msgstr "Organisatie zoeken"
 
-#: psr-4/Plugin.php:135
+#: psr-4/Plugin.php:138
 msgid "No organizations found."
 msgstr "Geen organisaties gevonden."
 
-#: psr-4/Plugin.php:136
+#: psr-4/Plugin.php:139
 msgid "Add Organization"
 msgstr "Organisatie toevoegen"
 
-#: psr-4/Plugin.php:137
+#: psr-4/Plugin.php:140
 msgid "New Organization"
 msgstr "Nieuwe organisatie"
 
-#: psr-4/Plugin.php:138
+#: psr-4/Plugin.php:141
 msgid "Add New Organization"
 msgstr "Nieuwe organisatie toevoegen"
 
-#: psr-4/Plugin.php:150
-#: templates/deal-details.php:132
+#: psr-4/Plugin.php:153
+#: templates/deal-details.php:135
 msgid "Persons"
 msgstr "Personen"
 
-#: psr-4/Plugin.php:155
+#: psr-4/Plugin.php:158
 msgid "Person"
 msgstr "Persoon"
 
-#: psr-4/Plugin.php:156
+#: psr-4/Plugin.php:159
 msgid "Search person"
 msgstr "Zoek persoon"
 
-#: psr-4/Plugin.php:157
+#: psr-4/Plugin.php:160
 msgid "No persons found."
 msgstr "Geen personen gevonden."
 
-#: psr-4/Plugin.php:158
+#: psr-4/Plugin.php:161
 msgid "Add Person"
 msgstr "Persoon toevoegen"
 
-#: psr-4/Plugin.php:159
+#: psr-4/Plugin.php:162
 msgid "New Person"
 msgstr "Nieuwe persoon"
 
-#: psr-4/Plugin.php:160
+#: psr-4/Plugin.php:163
 msgid "Add New Person"
 msgstr "Nieuwe persoon toevoegen"
 
@@ -270,14 +570,6 @@ msgstr "Deal post ID."
 #: psr-4/RestController.php:62
 msgid "Contains the deal lines."
 msgstr "Bevat de deal regels."
-
-#: psr-4/RestController.php:68
-msgid "Quantity."
-msgstr "Aantal."
-
-#: psr-4/RestController.php:73
-msgid "Description."
-msgstr "Beschrijving."
 
 #: psr-4/RestController.php:78
 msgid "Link."
@@ -313,16 +605,16 @@ msgstr "De deal ‘%1$s’ is door %3$s gemarkeerd als ‘%2$s’."
 msgid "Actions"
 msgstr "Acties"
 
-#: templates/deal-details.php:90
-#: templates/deal-details.php:92
+#: templates/deal-details.php:93
+#: templates/deal-details.php:95
 msgid "Agreement Form"
 msgstr "Akkoordformulier"
 
-#: templates/deal-lines.php:42
+#: templates/deal-lines.php:45
 msgid "Total"
 msgstr "Totaal"
 
-#: templates/deal-lines.php:98
+#: templates/deal-lines.php:101
 msgid "One-time"
 msgstr "Eenmalig"
 

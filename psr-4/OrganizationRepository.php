@@ -64,4 +64,31 @@ final class OrganizationRepository {
 
 		return $organizations;
 	}
+
+	/**
+	 * Find the Orbis ID of an organization by its post ID.
+	 *
+	 * @param int $post_id Post ID of the organization.
+	 * @return int|null
+	 */
+	public function find_id_by_post_id( int $post_id ): ?int {
+		global $wpdb;
+
+		/**
+		 * WordPress database abstraction object.
+		 *
+		 * @var \wpdb $wpdb
+		 */
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table.
+		$id = $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT id FROM %i WHERE post_id = %d LIMIT 1;',
+				$wpdb->prefix . 'orbis_organizations',
+				$post_id
+			)
+		);
+
+		return null === $id ? null : (int) $id;
+	}
 }

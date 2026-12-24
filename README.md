@@ -18,6 +18,7 @@
 - [Installation](#installation)
 - [Usage](#usage)
 - [REST API](#rest-api)
+- [Abilities](#abilities)
 - [Templates](#templates)
 - [Development](#development)
 - [Links](#links)
@@ -61,6 +62,19 @@ The plugin registers routes in the `orbis/v1` namespace:
 | ------ | ----------------------------------- | --------------------------- |
 | `GET`  | `/wp-json/orbis/v1/deals/{post_id}` | Get a deal and its lines.   |
 | `POST` | `/wp-json/orbis/v1/deals/{post_id}` | Update the lines of a deal. |
+
+## Abilities
+
+The plugin registers abilities with the WordPress Abilities API and adds them to the [Orbis MCP Server](https://github.com/pronamic/orbis-mcp-server) through the `orbis_mcp_server_tools` filter:
+
+| Ability              | Description                                                                         |
+| -------------------- | ----------------------------------------------------------------------------------- |
+| `orbis-deals/search` | Search and list published deals, with filters for the status and organization.      |
+| `orbis-deals/get`    | Get a deal by its post ID or URL, with the deal lines and connected posts.          |
+| `orbis-deals/create` | Create and publish a deal.                                                          |
+| `orbis-deals/update` | Update the passed fields of a deal.                                                 |
+
+The abilities that make changes require an `ai` input with the provider and model of the AI assistant. Every change is logged as a comment on the deal, with the old and new values. The AI provider and model are stored as comment meta: `_orbis_ability_name`, `_orbis_ai_provider_id`, `_orbis_ai_provider_name`, `_orbis_ai_model_id` and `_orbis_ai_model_name`. The Orbis MCP Server shows them below the comment.
 
 ## Templates
 
