@@ -8,40 +8,40 @@
  * @package   Pronamic\Orbis\Deals
  */
 
-use Pronamic\Orbis\Deals\Status;
-use Pronamic\WordPress\Money\Money;
+declare(strict_types=1);
 
-if ( ! defined( 'ABSPATH' ) ) {
+namespace Pronamic\Orbis\Deals;
+
+if ( ! \defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-global $wpdb, $wp_query;
+global $wp_query;
+
+/**
+ * WordPress query.
+ *
+ * @var \WP_Query $wp_query
+ */
 
 // Organizations of the deals on this page, in one query.
 $organization_ids = [];
 
-foreach ( $wp_query->posts as $deal_post ) {
-	$organization_ids[] = (int) \get_post_meta( $deal_post->ID, '_orbis_deal_organization_id', true );
+foreach ( $wp_query->posts ?? [] as $deal_post ) {
+	if ( $deal_post instanceof \WP_Post ) {
+		$organization_ids[] = ( new Deal( $deal_post->ID ) )->get_organization_id();
+	}
 }
 
-$organization_ids = \array_values( \array_unique( \array_filter( $organization_ids ) ) );
+$organizations = ( new OrganizationRepository() )->find_by_ids( $organization_ids );
 
-$organizations = [];
+$organization_post_ids = [];
 
-if ( [] !== $organization_ids ) {
-	$organizations = $wpdb->get_results(
-		$wpdb->prepare(
-			\sprintf(
-				'SELECT id, name, post_id FROM %%i WHERE id IN ( %s );',
-				\implode( ', ', \array_fill( 0, \count( $organization_ids ), '%d' ) )
-			),
-			\array_merge( [ $wpdb->prefix . 'orbis_organizations' ], $organization_ids )
-		),
-		OBJECT_K
-	);
-
-	\_prime_post_caches( \array_filter( \array_map( 'intval', \wp_list_pluck( $organizations, 'post_id' ) ) ), false, false );
+foreach ( $organizations as $organization ) {
+	$organization_post_ids[] = (int) $organization->post_id;
 }
+
+\_prime_post_caches( \array_filter( $organization_post_ids ), false, false );
 
 // Euro sign and amount, separated by a non-breaking space.
 $money_format = "%1\$s\u{00A0}%2\$s";
@@ -75,9 +75,9 @@ require __DIR__ . '/deals-stats.php';
 					while ( \have_posts() ) :
 						\the_post();
 
-						$deal_status  = Status::tryFrom( (string) \orbis_deal_get_the_status( true ) );
-						$deal_price   = \orbis_deal_get_the_price();
-						$organization = $organizations[ (int) \get_post_meta( \get_the_ID(), '_orbis_deal_organization_id', true ) ] ?? null;
+						$deal         = new Deal( (int) \get_the_ID() );
+						$deal_status  = $deal->get_status();
+						$organization = $organizations[ $deal->get_organization_id() ] ?? null;
 
 						?>
 
@@ -100,7 +100,7 @@ require __DIR__ . '/deals-stats.php';
 								<?php \get_template_part( 'templates/table-cell-comments' ); ?>
 							</td>
 							<td class="text-end text-nowrap">
-								<?php echo \esc_html( '' === $deal_price ? '' : ( new Money( $deal_price, 'EUR' ) )->format_i18n( $money_format ) ); ?>
+								<?php echo \esc_html( $deal->get_formatted_price( $money_format ) ); ?>
 							</td>
 							<td>
 								<?php if ( null === $deal_status ) : ?>

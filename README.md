@@ -7,8 +7,8 @@
 <p align="center">
 	<a href="https://github.com/pronamic/wp-orbis-deals/releases"><img src="https://img.shields.io/github/v/release/pronamic/wp-orbis-deals" alt="Latest release"></a>
 	<a href="https://www.gnu.org/licenses/gpl-2.0.html"><img src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue" alt="License: GPL-2.0-or-later"></a>
-	<img src="https://img.shields.io/badge/PHP-%3E%3D7.2-777bb4" alt="PHP >= 7.2">
-	<img src="https://img.shields.io/badge/WordPress-%3E%3D5.2-21759b" alt="WordPress >= 5.2">
+	<img src="https://img.shields.io/badge/PHP-%3E%3D8.3-777bb4" alt="PHP >= 8.3">
+	<img src="https://img.shields.io/badge/WordPress-%3E%3D7.1-21759b" alt="WordPress >= 7.1">
 </p>
 
 ## Table of contents
@@ -35,8 +35,8 @@
 
 ## Requirements
 
-- PHP 7.2 or higher
-- WordPress 5.2 or higher
+- PHP 8.3 or higher
+- WordPress 7.1 or higher
 - [Orbis](https://wordpress.org/plugins/orbis/)
 - [Posts 2 Posts](https://wordpress.org/plugins/posts-to-posts/)
 
@@ -75,6 +75,8 @@ The plugin includes templates for the deals archive and the deal details. To ove
 
 ## Development
 
+This plugin follows the [SolveBeam WordPress Plugin Boilerplate](https://github.com/solvebeam/solvebeam-wordpress-plugin-boilerplate) conventions.
+
 Clone the repository and install the dependencies:
 
 ```sh
@@ -90,14 +92,25 @@ Start a local WordPress environment with [`@wordpress/env`](https://www.npmjs.co
 npx wp-env start
 ```
 
+The `.wp-env.json` maps the plugin twice into the WordPress environment. Activate one of them, not both:
+
+| Mount path                             | Source                  | Purpose                                 |
+| -------------------------------------- | ----------------------- | --------------------------------------- |
+| `wp-content/plugins/orbis-deals-dev`   | `./`                    | Live development (including dev files). |
+| `wp-content/plugins/orbis-deals`       | `./build/orbis-deals/`  | Built distribution version.             |
+
 ### Composer scripts
 
 | Command                  | Description                                              |
 | ------------------------ | -------------------------------------------------------- |
 | `composer phpcs`         | Check the code against the Pronamic coding standards.    |
 | `composer phpcbf`        | Fix coding standard violations automatically.            |
+| `composer phpstan`       | Analyse the code with PHPStan (level max).               |
+| `composer rector`        | Upgrade the code with Rector.                            |
+| `composer qa`            | Run PHPCS, PHPStan and Rector (dry run).                 |
 | `composer build`         | Build the plugin and create a distribution archive in `build/`. |
 | `composer make-pot`      | Update the `.pot` and `.po` translation files.           |
+| `composer deploy`        | Build and deploy the plugin with Deployer.               |
 
 ## Links
 

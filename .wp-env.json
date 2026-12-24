@@ -1,11 +1,22 @@
 {
 	"core": null,
+	"config": {
+		"SAVEQUERIES": true,
+		"WP_DEBUG_LOG": true,
+		"WPLANG": "nl_NL"
+	},
 	"phpVersion": "8.3",
 	"plugins": [
-		".",
+		"solvebeam/solvebeam-quick-login-for-wp-env",
 		"https://downloads.wordpress.org/plugin/orbis.zip",
+		"https://downloads.wordpress.org/plugin/plugin-check.zip",
 		"https://downloads.wordpress.org/plugin/posts-to-posts.zip",
 		"https://downloads.wordpress.org/plugin/pronamic-client.zip",
 		"https://downloads.wordpress.org/plugin/query-monitor.zip"
-	]
+	],
+	"mappings": {
+		"wp-content/plugins/orbis-deals-dev": "./",
+		"wp-content/plugins/orbis-deals": "./build/orbis-deals/"
+	},
+	"testsEnvironment": false
 }

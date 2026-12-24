@@ -1,37 +1,28 @@
 {
-  "name": "orbis-deals",
-  "version": "1.0.0",
-  "description": "The Orbis Deals plugin extends your Orbis environment with the option to add deals.",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/pronamic/wp-orbis-deals.git"
-  },
-  "keywords": [
-    "orbis",
-    "deal",
-    "deals",
-    "offer",
-    "offers"
-  ],
-  "author": {
-    "name": "Pronamic",
-    "email": "info@pronamic.nl",
-    "url": "http://www.pronamic.nl/"
-  },
-  "contributors": [
-    {
-      "name": "Remco Tolsma",
-      "email": "info@remcotolsma.nl",
-      "url": "http://www.remcotolsma.nl/"
-    }
-  ],
-  "license": "GPL",
-  "bugs": {
-    "url": "https://github.com/pronamic/wp-orbis-deals/issues",
-    "email": "support@pronamic.nl"
-  },
-  "homepage": "https://github.com/pronamic/wp-orbis-deals",
-  "devDependencies": {
-    "@wordpress/env": "^12.2.0"
-  }
+	"name": "@pronamic/wp-orbis-deals",
+	"version": "1.0.0",
+	"description": "The Orbis Deals plugin extends your Orbis environment with the option to add deals.",
+	"author": "Pronamic",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"orbis",
+		"deals"
+	],
+	"homepage": "https://github.com/pronamic/wp-orbis-deals#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/pronamic/wp-orbis-deals.git"
+	},
+	"bugs": {
+		"url": "https://github.com/pronamic/wp-orbis-deals/issues"
+	},
+	"dependencies": {},
+	"devDependencies": {
+		"@wordpress/env": "^12.2.0",
+		"@wordpress/scripts": "^37.1.0"
+	},
+	"prettier": "@wordpress/prettier-config",
+	"scripts": {
+		"lint:pkg-json": "wp-scripts lint-pkg-json"
+	}
 }

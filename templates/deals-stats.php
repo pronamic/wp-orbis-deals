@@ -10,12 +10,21 @@
  * @package   Pronamic\Orbis\Deals
  */
 
-use Pronamic\Orbis\Deals\Status;
+declare(strict_types=1);
+
+namespace Pronamic\Orbis\Deals;
+
 use Pronamic\WordPress\Money\Money;
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! \defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+/**
+ * Money format.
+ *
+ * @var string $money_format
+ */
 
 $date_query = [
 	[
@@ -24,18 +33,20 @@ $date_query = [
 	],
 ];
 
-$date = \filter_input( INPUT_GET, 'date', FILTER_UNSAFE_RAW );
+$date = \filter_input( INPUT_GET, 'date', FILTER_UNSAFE_RAW ); // phpcs:ignore WordPressVIPMinimum.Security.PHPFilterFunctions.RestrictedFilter -- Sanitized below.
 $date = \is_string( $date ) ? \sanitize_text_field( \wp_unslash( $date ) ) : '';
 
-$date_parts = \array_map( 'intval', \explode( '-', $date ) );
+$date_parts = \array_map( intval( ... ), \explode( '-', $date ) );
 
 $period_label = \__( 'Last 12 months', 'orbis-deals' );
 
 if ( 3 === \count( $date_parts ) && \checkdate( $date_parts[1], $date_parts[2], $date_parts[0] ) ) {
+	$date_format = \get_option( 'date_format' );
+
 	$period_label = \sprintf(
 		/* translators: %s: Date. */
 		\__( 'Since %s', 'orbis-deals' ),
-		\date_i18n( \get_option( 'date_format' ), \gmmktime( 0, 0, 0, $date_parts[1], $date_parts[2], $date_parts[0] ) )
+		\date_i18n( \is_string( $date_format ) ? $date_format : 'Y-m-d', \gmmktime( 0, 0, 0, $date_parts[1], $date_parts[2], $date_parts[0] ) )
 	);
 
 	$date_query = [
@@ -51,7 +62,7 @@ if ( 3 === \count( $date_parts ) && \checkdate( $date_parts[1], $date_parts[2], 
 }
 
 $get_deal_ids = static function ( Status $status ) use ( $date_query ): array {
-	$query = new WP_Query(
+	$query = new \WP_Query(
 		[
 			'post_type'              => 'orbis_deal',
 			'fields'                 => 'ids',
@@ -68,7 +79,7 @@ $get_deal_ids = static function ( Status $status ) use ( $date_query ): array {
 		]
 	);
 
-	return \array_map( 'intval', $query->posts );
+	return \array_filter( $query->posts ?? [], \is_int( ... ) );
 };
 
 $pending_deal_ids = $get_deal_ids( Status::Pending );

@@ -1,0 +1,47 @@
+<?php
+/**
+ * Stubs
+ *
+ * Declares the Posts 2 Posts and Orbis theme functions this plugin depends on,
+ * but that are not installed through Composer.
+ *
+ * @link https://github.com/scribu/wp-posts-to-posts
+ */
+
+/**
+ * Posts 2 Posts connection type.
+ */
+class P2P_Connection_Type {
+	/**
+	 * Optimized inner query, after the outer query was executed.
+	 *
+	 * @param WP_Query|array<WP_Post> $items     Items.
+	 * @param array<string, mixed>    $extra_qv  Extra query vars.
+	 * @param string                  $prop_name Property name.
+	 * @return void
+	 */
+	public function each_connected( $items, $extra_qv = [], $prop_name = 'connected' ) {}
+}
+
+/**
+ * Register a connection type.
+ *
+ * @param array<string, mixed> $args Arguments.
+ * @return P2P_Connection_Type
+ */
+function p2p_register_connection_type( $args ) {}
+
+/**
+ * Get a connection type.
+ *
+ * @param string $p2p_type Connection type.
+ * @return P2P_Connection_Type|false
+ */
+function p2p_type( $p2p_type ) {}
+
+/**
+ * Display the navigation of the current query.
+ *
+ * @return void
+ */
+function orbis_content_nav() {}

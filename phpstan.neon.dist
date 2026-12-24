@@ -1,0 +1,13 @@
+parameters:
+    level: max
+    paths:
+        - admin/
+        - psr-4/
+        - templates/
+        - functions.php
+        - orbis-deals.php
+    scanFiles:
+        - .phpstan/stubs.stub
+    universalObjectCratesClasses:
+        - WP_Post
+        - wpdb

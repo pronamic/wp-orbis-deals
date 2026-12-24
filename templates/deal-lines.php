@@ -1,13 +1,32 @@
 <?php
 /**
  * Deal lines
- * 
- * @package orbis-deals
+ *
+ * @author    Pronamic
+ * @copyright 2005-2026 Pronamic
+ * @license   GPL-2.0-or-later
+ * @package   Pronamic\Orbis\Deals
  */
+
+declare(strict_types=1);
+
+namespace Pronamic\Orbis\Deals;
 
 use Pronamic\WordPress\Money\Money;
 
-if ( null === $orbis_deal || 0 === count( $orbis_deal->lines ) ) {
+if ( ! \defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Deal.
+ *
+ * @var Deal $deal
+ */
+
+$deal_lines = $deal->get_lines();
+
+if ( [] === $deal_lines ) {
 	return;
 }
 
@@ -27,7 +46,7 @@ $total = new Money();
 
 	<tbody>
 
-		<?php foreach ( $orbis_deal->lines as $line ) : ?>
+		<?php foreach ( $deal_lines as $line ) : ?>
 
 			<tr>
 				<?php
@@ -40,11 +59,11 @@ $total = new Money();
 				<td>
 					<?php 
 
-					if ( '' === (string) $line->link ) {
+					if ( '' === $line->link ) {
 						echo \esc_html( $line->description );
 					}
 
-					if ( '' !== (string) $line->link ) {
+					if ( '' !== $line->link ) {
 						\printf(
 							'<a href="%s">%s</a>',
 							\esc_url( $line->link ),
@@ -55,7 +74,7 @@ $total = new Money();
 					?>
 				</td>
 				<td>
-					<?php echo \esc_html( number_format_i18n( $line->quantity ) ); ?> ×
+					<?php echo \esc_html( \number_format_i18n( $line->quantity ) ); ?> ×
 				</td>
 				<td>
 					<?php echo \esc_html( $line_amount->format_i18n() ); ?>
@@ -80,7 +99,7 @@ $total = new Money();
 
 							break;
 						default:
-							echo \esc_html( $link->recurrence );
+							echo \esc_html( $line->recurrence );
 
 							break;
 					}
