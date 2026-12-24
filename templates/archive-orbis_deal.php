@@ -9,6 +9,7 @@
  */
 
 use Pronamic\Orbis\Deals\Status;
+use Pronamic\WordPress\Money\Money;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -42,6 +43,9 @@ if ( [] !== $organization_ids ) {
 	\_prime_post_caches( \array_filter( \array_map( 'intval', \wp_list_pluck( $organizations, 'post_id' ) ) ), false, false );
 }
 
+// Euro sign and amount, separated by a non-breaking space.
+$money_format = "%1\$s\u{00A0}%2\$s";
+
 \get_header();
 
 require __DIR__ . '/deals-stats.php';
@@ -72,6 +76,7 @@ require __DIR__ . '/deals-stats.php';
 						\the_post();
 
 						$deal_status  = Status::tryFrom( (string) \orbis_deal_get_the_status( true ) );
+						$deal_price   = \orbis_deal_get_the_price();
 						$organization = $organizations[ (int) \get_post_meta( \get_the_ID(), '_orbis_deal_organization_id', true ) ] ?? null;
 
 						?>
@@ -95,7 +100,7 @@ require __DIR__ . '/deals-stats.php';
 								<?php \get_template_part( 'templates/table-cell-comments' ); ?>
 							</td>
 							<td class="text-end text-nowrap">
-								<?php \orbis_deal_the_price(); ?>
+								<?php echo \esc_html( '' === $deal_price ? '' : ( new Money( $deal_price, 'EUR' ) )->format_i18n( $money_format ) ); ?>
 							</td>
 							<td>
 								<?php if ( null === $deal_status ) : ?>

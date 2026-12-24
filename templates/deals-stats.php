@@ -2,6 +2,8 @@
 /**
  * Deals stats
  *
+ * Expects `$money_format`, a format for `Money::format_i18n()`.
+ *
  * @author    Pronamic
  * @copyright 2005-2026 Pronamic
  * @license   GPL-2.0-or-later
@@ -123,7 +125,7 @@ foreach ( $bars as $bar ) {
 
 $tiles[] = [
 	'label' => \__( 'Total amount open', 'orbis-deals' ),
-	'value' => $total_amount->format_i18n(),
+	'value' => $total_amount->format_i18n( $money_format ),
 	'color' => '',
 ];
 
