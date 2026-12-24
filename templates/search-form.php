@@ -8,9 +8,11 @@
  * @package   Pronamic\Orbis\Deals
  */
 
-use Pronamic\Orbis\Deals\Status;
+declare(strict_types=1);
 
-if ( ! defined( 'ABSPATH' ) ) {
+namespace Pronamic\Orbis\Deals;
+
+if ( ! \defined( 'ABSPATH' ) ) {
 	exit;
 }
 

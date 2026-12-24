@@ -1,51 +1,67 @@
 <?php
+/**
+ * Meta box deal details
+ *
+ * @author    Pronamic
+ * @copyright 2005-2026 Pronamic
+ * @license   GPL-2.0-or-later
+ * @package   Pronamic\Orbis\Deals
+ */
 
-global $wpdb, $post;
+declare(strict_types=1);
 
-wp_nonce_field( 'orbis_save_deal_details', 'orbis_deal_details_meta_box_nonce' );
+namespace Pronamic\Orbis\Deals;
 
-$organization_id = get_post_meta( $post->ID, '_orbis_deal_organization_id', true );
-$price           = get_post_meta( $post->ID, '_orbis_deal_price', true );
-$status          = get_post_meta( $post->ID, '_orbis_deal_status', true );
+if ( ! \defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-$organization = $wpdb->get_var( $wpdb->prepare( 'SELECT name FROM %i WHERE id = %d', $wpdb->prefix . 'orbis_organizations', $organization_id ) );
+/**
+ * Deal.
+ *
+ * @var Deal $deal
+ */
+
+$price = $deal->get_price();
+
+\wp_nonce_field( 'orbis_save_deal_details', 'orbis_deal_details_meta_box_nonce' );
 
 ?>
 <table class="form-table">
 	<tr valign="top">
 		<th scope="row">
-			<label for="orbis_deal_organization"><?php esc_html_e( 'Organization ID', 'orbis-deals' ); ?></label>
+			<label for="orbis_deal_organization"><?php \esc_html_e( 'Organization ID', 'orbis-deals' ); ?></label>
 		</th>
 		<td>
 			<select id="orbis_deal_organization" name="_orbis_deal_organization_id" class="orbis-id-control orbis-organization-id-control regular-text">
-				<option id="orbis_select2_default" value="<?php echo esc_attr( $organization_id ); ?>">
-					<?php echo esc_html( $organization ); ?>
+				<option id="orbis_select2_default" value="<?php echo \esc_attr( 0 === $deal->get_organization_id() ? '' : (string) $deal->get_organization_id() ); ?>">
+					<?php echo \esc_html( (string) $deal->get_organization()?->name ); ?>
 				</option>
 			</select>
 		</td>
 	</tr>
 	<tr valign="top">
 		<th scope="row">
-			<label for="orbis_deal_price"><?php esc_html_e( 'Price', 'orbis-deals' ); ?></label>
+			<label for="orbis_deal_price"><?php \esc_html_e( 'Price', 'orbis-deals' ); ?></label>
 		</th>
 		<td>
-			<input id="orbis_deal_price" name="_orbis_deal_price" value="<?php echo empty( $price ) ? '' : esc_attr( number_format( $price, 2, ',', '.' ) ); ?>" type="text" class="regular-text" />
+			<input id="orbis_deal_price" name="_orbis_deal_price" value="<?php echo \esc_attr( \is_numeric( $price ) ? \number_format( (float) $price, 2, ',', '.' ) : '' ); ?>" type="text" class="regular-text" />
 		</td>
 	</tr>
 	<tr valign="top">
 		<th scope="row">
-			<label for="orbis_deal_status"><?php esc_html_e( 'Status', 'orbis-deals' ); ?></label>
+			<label for="orbis_deal_status"><?php \esc_html_e( 'Status', 'orbis-deals' ); ?></label>
 		</th>
 		<td>
 			<select id="orbis_deal_status" name="_orbis_deal_status">
 				<?php
 
-				foreach ( orbis_deal_get_statuses() as $status_key => $status_value ) {
-					printf(
+				foreach ( Status::cases() as $deal_status ) {
+					\printf(
 						'<option value="%s" %s>%s</option>',
-						esc_attr( $status_key ),
-						selected( $status_key, $status, false ),
-						esc_html( $status_value )
+						\esc_attr( $deal_status->value ),
+						\selected( $deal_status->value, $deal->get_status_value(), false ),
+						\esc_html( $deal_status->label() )
 					);
 				}
 
@@ -57,31 +73,25 @@ $organization = $wpdb->get_var( $wpdb->prepare( 'SELECT name FROM %i WHERE id = 
 
 <?php
 
-$lines = (array) json_decode( get_post_meta( $post->ID, '_orbis_deal_lines', true ) );
+$lines = $deal->get_lines();
 
-$new_line = (object) [
-	'quantity'    => '',
-	'description' => '',
-	'link'        => '',
-	'amount'      => '',
-	'period'      => '',
+\array_push( $lines, ...\array_fill( 0, 5, new DealLine() ) );
+
+$recurrence_options = [
+	'none'    => \__( 'None', 'orbis-deals' ),
+	'annual'  => \__( 'Annual', 'orbis-deals' ),
+	'monthly' => \__( 'Monthly', 'orbis-deals' ),
 ];
-
-$lines[] = $new_line;
-$lines[] = $new_line;
-$lines[] = $new_line;
-$lines[] = $new_line;
-$lines[] = $new_line;
 
 ?>
 <table>
 	<thead>
 		<tr>
-			<th scope="col"><?php esc_html_e( 'Quantity', 'orbis-deals' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Description', 'orbis-deals' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Link', 'orbis-deals' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Amount', 'orbis-deals' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Recurrence', 'orbis-deals' ); ?></th>
+			<th scope="col"><?php \esc_html_e( 'Quantity', 'orbis-deals' ); ?></th>
+			<th scope="col"><?php \esc_html_e( 'Description', 'orbis-deals' ); ?></th>
+			<th scope="col"><?php \esc_html_e( 'Link', 'orbis-deals' ); ?></th>
+			<th scope="col"><?php \esc_html_e( 'Amount', 'orbis-deals' ); ?></th>
+			<th scope="col"><?php \esc_html_e( 'Recurrence', 'orbis-deals' ); ?></th>
 		</tr>
 	</thead>
 
@@ -91,36 +101,27 @@ $lines[] = $new_line;
 
 			<tr>
 				<td>
-					<input type="number" name="orbis_deal_lines[<?php echo esc_attr( $key ); ?>][quantity]" value="<?php echo esc_attr( $line->quantity ); ?>">
+					<input type="number" name="orbis_deal_lines[<?php echo \esc_attr( (string) $key ); ?>][quantity]" value="<?php echo \esc_attr( $line->is_empty() ? '' : (string) $line->quantity ); ?>">
 				</td>
 				<td>
-					<input type="text" name="orbis_deal_lines[<?php echo esc_attr( $key ); ?>][description]" value="<?php echo esc_attr( $line->description ); ?>">
+					<input type="text" name="orbis_deal_lines[<?php echo \esc_attr( (string) $key ); ?>][description]" value="<?php echo \esc_attr( $line->description ); ?>">
 				</td>
 				<td>
-					<input type="url" name="orbis_deal_lines[<?php echo esc_attr( $key ); ?>][link]" value="<?php echo esc_attr( $line->link ); ?>">
+					<input type="url" name="orbis_deal_lines[<?php echo \esc_attr( (string) $key ); ?>][link]" value="<?php echo \esc_attr( $line->link ); ?>">
 				</td>
 				<td>
-					<input type="number" name="orbis_deal_lines[<?php echo esc_attr( $key ); ?>][amount]" min="0" step="0.01" value="<?php echo esc_attr( $line->amount ); ?>">
+					<input type="number" name="orbis_deal_lines[<?php echo \esc_attr( (string) $key ); ?>][amount]" min="0" step="0.01" value="<?php echo \esc_attr( $line->is_empty() ? '' : (string) $line->amount ); ?>">
 				</td>
 				<td>
-					<?php
-
-					$options = [
-						'none'    => __( 'None', 'orbis-deals' ),
-						'annual'  => __( 'Annual', 'orbis-deals' ),
-						'monthly' => __( 'Monthly', 'orbis-deals' ),
-					];
-
-					?>
-					<select name="orbis_deal_lines[<?php echo esc_attr( $key ); ?>][recurrence]">
+					<select name="orbis_deal_lines[<?php echo \esc_attr( (string) $key ); ?>][recurrence]">
 						<?php
 
-						foreach ( $options as $value => $label ) {
-							printf(
+						foreach ( $recurrence_options as $value => $label ) {
+							\printf(
 								'<option value="%s" %s>%s</option>',
-								esc_attr( $value ),
-								selected( $value, $line->recurrence, false ),
-								esc_html( $label )
+								\esc_attr( $value ),
+								\selected( $value, $line->recurrence, false ),
+								\esc_html( $label )
 							);
 						}
 

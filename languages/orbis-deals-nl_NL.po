@@ -1,21 +1,21 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl_NL\n"
+"Language-Team: Pronamic <info@pronamic.nl>\n"
+"Last-Translator: Remco Tolsma <info@remcotolsma.nl>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-24T14:36:53+00:00\n"
+"POT-Creation-Date: 2023-10-13T09:16:49+00:00\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: Orbis Deals\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orbis-deals\n"
-"Last-Translator: Remco Tolsma <info@remcotolsma.nl>\n"
-"Language-Team: Pronamic <info@pronamic.nl>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-10-13T09:16:49+00:00\n"
-"PO-Revision-Date: 2026-12-24T14:31:17+00:00\n"
-"Language: nl_NL\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Poedit-KeywordsList: __;_e;_x:2c,1;esc_attr__\n"
-"X-Poedit-SourceCharset: UTF-8\n"
 "X-Generator: Poedit 3.9\n"
 "X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: __;_e;_x:2c,1;esc_attr__\n"
 "X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 #. Plugin Name of the plugin
 #: orbis-deals.php:11
@@ -42,264 +42,252 @@ msgstr "Pronamic"
 msgid "https://www.pronamic.eu/"
 msgstr "https://www.pronamic.nl/"
 
-#: admin/meta-box-deal-details.php:17
+#: admin/meta-box-deal-details.php:33
 msgid "Organization ID"
 msgstr "Organisatie-ID"
 
-#: admin/meta-box-deal-details.php:29
-#: includes/post.php:220
-#: templates/archive-orbis_deal.php:62
-#: templates/deal-details.php:39
+#: admin/meta-box-deal-details.php:45
+#: psr-4/AdminController.php:196
+#: templates/archive-orbis_deal.php:66
+#: templates/deal-details.php:95
 msgid "Price"
 msgstr "Prijs"
 
-#: admin/meta-box-deal-details.php:37
-#: includes/post.php:221
-#: templates/archive-orbis_deal.php:63
-#: templates/deal-details.php:44
-#: templates/search-form.php:115
+#: admin/meta-box-deal-details.php:53
+#: psr-4/AdminController.php:197
+#: templates/archive-orbis_deal.php:67
+#: templates/deal-details.php:100
+#: templates/search-form.php:117
 msgid "Status"
 msgstr "Status"
 
-#: admin/meta-box-deal-details.php:80
-#: templates/deal-lines.php:21
-msgid "Quantity"
-msgstr "Aantal"
-
 #: admin/meta-box-deal-details.php:81
-#: templates/deal-lines.php:20
-msgid "Description"
-msgstr "Beschrijving"
-
-#: admin/meta-box-deal-details.php:82
-msgid "Link"
-msgstr "Link"
-
-#: admin/meta-box-deal-details.php:83
-#: templates/deal-lines.php:22
-msgid "Amount"
-msgstr "Bedrag"
-
-#: admin/meta-box-deal-details.php:84
-#: templates/deal-lines.php:24
-msgid "Recurrence"
-msgstr "Herhaling"
-
-#: admin/meta-box-deal-details.php:109
 msgid "None"
 msgstr "Geen"
 
-#: admin/meta-box-deal-details.php:110
-#: templates/deal-lines.php:71
+#: admin/meta-box-deal-details.php:82
+#: templates/deal-lines.php:90
 msgid "Annual"
 msgstr "Jaarlijks"
 
-#: admin/meta-box-deal-details.php:111
-#: templates/deal-lines.php:75
+#: admin/meta-box-deal-details.php:83
+#: templates/deal-lines.php:94
 msgid "Monthly"
 msgstr "Maandelijks"
 
-#: classes/orbis-deals-plugin.php:29
-#: templates/deal-details.php:56
-msgid "Organizations"
-msgstr "Organisaties"
+#: admin/meta-box-deal-details.php:90
+#: templates/deal-lines.php:40
+msgid "Quantity"
+msgstr "Aantal"
 
-#: classes/orbis-deals-plugin.php:30
-#: classes/orbis-deals-plugin.php:59
-#: includes/post.php:10
-#: includes/post.php:23
-msgid "Deals"
-msgstr "Deals"
+#: admin/meta-box-deal-details.php:91
+#: templates/deal-lines.php:39
+msgid "Description"
+msgstr "Beschrijving"
 
-#: classes/orbis-deals-plugin.php:33
-#: classes/orbis-deals-plugin.php:62
-msgid "Deal"
-msgstr "Deal"
+#: admin/meta-box-deal-details.php:92
+msgid "Link"
+msgstr "Link"
 
-#: classes/orbis-deals-plugin.php:34
-#: classes/orbis-deals-plugin.php:63
-msgid "Search deal"
-msgstr "Zoek deal"
+#: admin/meta-box-deal-details.php:93
+#: templates/deal-lines.php:41
+msgid "Amount"
+msgstr "Bedrag"
 
-#: classes/orbis-deals-plugin.php:35
-#: classes/orbis-deals-plugin.php:64
-msgid "No deals found."
-msgstr "Geen deals gevonden."
+#: admin/meta-box-deal-details.php:94
+#: templates/deal-lines.php:43
+msgid "Recurrence"
+msgstr "Herhaling"
 
-#: classes/orbis-deals-plugin.php:36
-#: classes/orbis-deals-plugin.php:65
-msgid "Add Deal"
-msgstr "Deal toevoegen"
+#: psr-4/AdminController.php:40
+#: templates/deal-details.php:74
+msgid "Deal Details"
+msgstr "Deal details"
 
-#: classes/orbis-deals-plugin.php:37
-#: classes/orbis-deals-plugin.php:66
-#: includes/post.php:17
-msgid "New Deal"
-msgstr "Nieuwe deal"
+#: psr-4/AdminController.php:194
+#: templates/archive-orbis_deal.php:65
+#: templates/search-form.php:46
+msgid "Title"
+msgstr "Titel"
 
-#: classes/orbis-deals-plugin.php:38
-#: classes/orbis-deals-plugin.php:67
-#: includes/post.php:15
-msgid "Add New Deal"
-msgstr "Nieuwe deal toevoegen"
-
-#: classes/orbis-deals-plugin.php:41
-#: includes/post.php:219
-#: templates/archive-orbis_deal.php:60
-#: templates/deal-details.php:29
+#: psr-4/AdminController.php:195
+#: psr-4/Plugin.php:133
+#: templates/archive-orbis_deal.php:64
+#: templates/deal-details.php:79
 msgid "Organization"
 msgstr "Organisatie"
 
-#: classes/orbis-deals-plugin.php:42
-msgid "Search organization"
-msgstr "Organisatie zoeken"
+#: psr-4/AdminController.php:198
+#: templates/archive-orbis_deal.php:68
+#: templates/search-form.php:51
+msgid "Author"
+msgstr "Auteur"
 
-#: classes/orbis-deals-plugin.php:43
-msgid "No organizations found."
-msgstr "Geen organisaties gevonden."
+#: psr-4/AdminController.php:199
+msgid "Comments"
+msgstr "Reacties"
 
-#: classes/orbis-deals-plugin.php:44
-msgid "Add Organization"
-msgstr "Organisatie toevoegen"
+#: psr-4/AdminController.php:200
+#: templates/archive-orbis_deal.php:63
+msgid "Date"
+msgstr "Datum"
 
-#: classes/orbis-deals-plugin.php:45
-msgid "New Organization"
-msgstr "Nieuwe organisatie"
+#: psr-4/Plugin.php:74
+#: psr-4/Plugin.php:87
+#: psr-4/Plugin.php:129
+#: psr-4/Plugin.php:151
+msgid "Deals"
+msgstr "Deals"
 
-#: classes/orbis-deals-plugin.php:46
-msgid "Add New Organization"
-msgstr "Nieuwe organisatie toevoegen"
-
-#: classes/orbis-deals-plugin.php:58
-#: templates/deal-details.php:76
-msgid "Persons"
-msgstr "Personen"
-
-#: classes/orbis-deals-plugin.php:70
-msgid "Person"
-msgstr "Persoon"
-
-#: classes/orbis-deals-plugin.php:71
-msgid "Search person"
-msgstr "Zoek persoon"
-
-#: classes/orbis-deals-plugin.php:72
-msgid "No persons found."
-msgstr "Geen personen gevonden."
-
-#: classes/orbis-deals-plugin.php:73
-msgid "Add Person"
-msgstr "Persoon toevoegen"
-
-#: classes/orbis-deals-plugin.php:74
-msgid "New Person"
-msgstr "Nieuwe persoon"
-
-#: classes/orbis-deals-plugin.php:75
-msgid "Add New Person"
-msgstr "Nieuwe persoon toevoegen"
-
-#: includes/post.php:12
+#: psr-4/Plugin.php:76
 msgctxt "post type general name"
 msgid "Deals"
 msgstr "Deals"
 
-#: includes/post.php:13
+#: psr-4/Plugin.php:77
 msgctxt "post type singular name"
 msgid "Deal"
 msgstr "Deal"
 
-#: includes/post.php:14
+#: psr-4/Plugin.php:78
 msgid "Add New"
 msgstr "Nieuwe deal"
 
-#: includes/post.php:16
+#: psr-4/Plugin.php:79
+#: psr-4/Plugin.php:118
+msgid "Add New Deal"
+msgstr "Nieuwe deal toevoegen"
+
+#: psr-4/Plugin.php:80
 msgid "Edit Deal"
 msgstr "Deal bewerken"
 
-#: includes/post.php:18
+#: psr-4/Plugin.php:81
+#: psr-4/Plugin.php:117
+msgid "New Deal"
+msgstr "Nieuwe deal"
+
+#: psr-4/Plugin.php:82
 msgid "View Deal"
 msgstr "Deal bekijken"
 
-#: includes/post.php:19
+#: psr-4/Plugin.php:83
 msgid "Search Deals"
 msgstr "Deals zoeken"
 
-#: includes/post.php:20
+#: psr-4/Plugin.php:84
 msgid "No deals found"
 msgstr "Geen deals gevonden"
 
-#: includes/post.php:21
+#: psr-4/Plugin.php:85
 msgid "No deals found in Trash"
 msgstr "Geen deals gevonden in de prullenbak"
 
-#: includes/post.php:22
+#: psr-4/Plugin.php:86
 msgid "Parent Deals:"
 msgstr "Bovenliggende deal:"
 
-#: includes/post.php:31
+#: psr-4/Plugin.php:100
 msgctxt "slug"
 msgid "deals"
 msgstr "deals"
 
-#: includes/post.php:45
-#: templates/deal-details.php:24
-msgid "Deal Details"
-msgstr "Deal details"
+#: psr-4/Plugin.php:113
+msgid "Deal"
+msgstr "Deal"
 
-#. translators: title of post, status(won, lost), name of user
-#: includes/post.php:194
-#, php-format
-msgid "The deal '%1$s' was marked '%2$s' by %3$s."
-msgstr "De deal ‘%1$s’ is door %3$s gemarkeerd als ‘%2$s’."
+#: psr-4/Plugin.php:114
+msgid "Search deal"
+msgstr "Zoek deal"
 
-#: includes/post.php:218
-#: templates/archive-orbis_deal.php:61
-#: templates/search-form.php:44
-msgid "Title"
-msgstr "Titel"
+#: psr-4/Plugin.php:115
+msgid "No deals found."
+msgstr "Geen deals gevonden."
 
-#: includes/post.php:222
-#: templates/archive-orbis_deal.php:64
-#: templates/search-form.php:49
-msgid "Author"
-msgstr "Auteur"
+#: psr-4/Plugin.php:116
+msgid "Add Deal"
+msgstr "Deal toevoegen"
 
-#: includes/post.php:223
-msgid "Comments"
-msgstr "Reacties"
+#: psr-4/Plugin.php:128
+#: templates/deal-details.php:112
+msgid "Organizations"
+msgstr "Organisaties"
 
-#: includes/post.php:224
-#: templates/archive-orbis_deal.php:59
-msgid "Date"
-msgstr "Datum"
+#: psr-4/Plugin.php:134
+msgid "Search organization"
+msgstr "Organisatie zoeken"
 
-#: includes/rest.php:30
-#: includes/rest.php:48
+#: psr-4/Plugin.php:135
+msgid "No organizations found."
+msgstr "Geen organisaties gevonden."
+
+#: psr-4/Plugin.php:136
+msgid "Add Organization"
+msgstr "Organisatie toevoegen"
+
+#: psr-4/Plugin.php:137
+msgid "New Organization"
+msgstr "Nieuwe organisatie"
+
+#: psr-4/Plugin.php:138
+msgid "Add New Organization"
+msgstr "Nieuwe organisatie toevoegen"
+
+#: psr-4/Plugin.php:150
+#: templates/deal-details.php:132
+msgid "Persons"
+msgstr "Personen"
+
+#: psr-4/Plugin.php:155
+msgid "Person"
+msgstr "Persoon"
+
+#: psr-4/Plugin.php:156
+msgid "Search person"
+msgstr "Zoek persoon"
+
+#: psr-4/Plugin.php:157
+msgid "No persons found."
+msgstr "Geen personen gevonden."
+
+#: psr-4/Plugin.php:158
+msgid "Add Person"
+msgstr "Persoon toevoegen"
+
+#: psr-4/Plugin.php:159
+msgid "New Person"
+msgstr "Nieuwe persoon"
+
+#: psr-4/Plugin.php:160
+msgid "Add New Person"
+msgstr "Nieuwe persoon toevoegen"
+
+#: psr-4/RestController.php:42
+#: psr-4/RestController.php:58
 msgid "Deal post ID."
 msgstr "Deal post ID."
 
-#: includes/rest.php:52
+#: psr-4/RestController.php:62
 msgid "Contains the deal lines."
 msgstr "Bevat de deal regels."
 
-#: includes/rest.php:58
+#: psr-4/RestController.php:68
 msgid "Quantity."
 msgstr "Aantal."
 
-#: includes/rest.php:63
+#: psr-4/RestController.php:73
 msgid "Description."
 msgstr "Beschrijving."
 
-#: includes/rest.php:68
+#: psr-4/RestController.php:78
 msgid "Link."
 msgstr "Link."
 
-#: includes/rest.php:74
+#: psr-4/RestController.php:84
 msgid "Amount."
 msgstr "Bedrag."
 
-#: includes/rest.php:79
+#: psr-4/RestController.php:89
 msgid "Recurrence."
 msgstr "Herhaling."
 
@@ -315,79 +303,85 @@ msgstr "Gewonnen"
 msgid "Lost"
 msgstr "Verloren"
 
-#: templates/archive-orbis_deal.php:65
+#. translators: 1: title of the deal, 2: status (won, lost), 3: name of the user
+#: psr-4/StatusCommentController.php:47
+#, php-format
+msgid "The deal '%1$s' was marked '%2$s' by %3$s."
+msgstr "De deal ‘%1$s’ is door %3$s gemarkeerd als ‘%2$s’."
+
+#: templates/archive-orbis_deal.php:69
 msgid "Actions"
 msgstr "Acties"
 
-#: templates/deal-details.php:34
-#: templates/deal-details.php:36
+#: templates/deal-details.php:90
+#: templates/deal-details.php:92
 msgid "Agreement Form"
 msgstr "Akkoordformulier"
 
-#: templates/deal-lines.php:23
+#: templates/deal-lines.php:42
 msgid "Total"
 msgstr "Totaal"
 
-#: templates/deal-lines.php:79
+#: templates/deal-lines.php:98
 msgid "One-time"
 msgstr "Eenmalig"
 
-#: templates/deals-stats.php:30
+#: templates/deals-stats.php:41
 msgid "Last 12 months"
 msgstr "Laatste 12 maanden"
 
 #. translators: %s: Date.
-#: templates/deals-stats.php:35
+#: templates/deals-stats.php:48
 #, php-format
 msgid "Since %s"
 msgstr "Sinds %s"
 
-#: templates/deals-stats.php:98
+#: templates/deals-stats.php:111
 msgid "Won deals"
 msgstr "Gewonnen deals"
 
-#: templates/deals-stats.php:103
+#: templates/deals-stats.php:116
 msgid "Pending deals"
 msgstr "Openstaande deals"
 
-#: templates/deals-stats.php:108
+#: templates/deals-stats.php:121
 msgid "Lost deals"
 msgstr "Verloren deals"
 
-#: templates/deals-stats.php:125
+#: templates/deals-stats.php:138
 msgid "Total amount open"
 msgstr "Totaal openstaand bedrag"
 
-#: templates/deals-stats.php:135
+#: templates/deals-stats.php:148
 msgid "of the deals have been won"
 msgstr "van de deals is gewonnen"
 
-#: templates/search-form.php:29
+#: templates/search-form.php:31
 msgid "Newest first"
 msgstr "Nieuwste eerst"
 
-#: templates/search-form.php:34
+#: templates/search-form.php:36
 msgid "Oldest first"
 msgstr "Oudste eerst"
 
-#: templates/search-form.php:39
+#: templates/search-form.php:41
 msgid "Recently modified"
 msgstr "Recent gewijzigd"
 
-#: templates/search-form.php:80
 #: templates/search-form.php:82
 #: templates/search-form.php:84
+#: templates/search-form.php:86
 msgid "Search"
 msgstr "Zoeken"
 
-#: templates/search-form.php:90
+#: templates/search-form.php:92
 msgid "Sort by…"
 msgstr "Sorteren op…"
 
-#: templates/search-form.php:118
+#: templates/search-form.php:120
 msgid "— Select Status —"
 msgstr "— Selecteer status —"
 
-#: templates/search-form.php:127
+#: templates/search-form.php:129
 msgid "Filter"
 msgstr "Filteren"

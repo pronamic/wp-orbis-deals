@@ -1,22 +1,22 @@
 === Orbis Deals ===
 Contributors: pronamic, remcotolsma, stefanboonstra
-Donate link: http://www.orbiswp.com/
-Tags: orbis, deal
-Requires at least: 3.5
-Tested up to: 3.8
+Tags: orbis, deals
+Requires at least: 7.1
+Tested up to: 7.1
+Requires PHP: 8.3
 Stable tag: 1.0.0
-License: Copyright (c) Pronamic
-License URI: http://www.pronamic.eu/copyright/
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-
+The Orbis Deals plugin extends your Orbis environment with the option to add deals.
 
 == Description ==
 
 
-
 == Installation ==
 
-
+1. Upload the plugin folder to `/wp-content/plugins/`
+2. Activate the plugin through the "Plugins" menu in WordPress
 
 == Frequently Asked Questions ==
 
@@ -26,12 +26,7 @@ License URI: http://www.pronamic.eu/copyright/
 
 
 
-== Developers ==
-
-*	php ~/wp/svn/i18n-tools/makepot.php wp-plugin ~/wp/git/orbis-deals ~/wp/git/orbis-deals/languages/orbis_deals.pot
-
-
 == Changelog ==
 
 = 1.0.0 =
-*	Initial release.
+* Initial release.
