@@ -217,7 +217,8 @@ final class AdminController {
 
 				break;
 			case 'orbis_deal_price':
-				echo \esc_html( $deal->get_formatted_price() );
+				// Euro sign and amount, separated by a non-breaking space.
+				echo \esc_html( $deal->get_formatted_price( "%1\$s\u{00A0}%2\$s" ) );
 
 				break;
 			case 'orbis_deal_status':
