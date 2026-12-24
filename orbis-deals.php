@@ -39,7 +39,5 @@ if ( ! \defined( 'ABSPATH' ) ) {
 		require_once $autoload_path;
 	}
 
-	require_once __DIR__ . '/functions.php';
-
 	Plugin::instance( __FILE__ );
 } )();

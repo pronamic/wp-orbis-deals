@@ -30,7 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - `load_plugin_textdomain()`, translations are loaded just in time by WordPress.
-- The `Orbis_Deals_Plugin` and `Orbis_Deals_RestController` classes, the `$orbis_deals_plugin` global and the global hook callback functions. The `orbis_deal_*` template functions are still available.
+- The `Orbis_Deals_Plugin` and `Orbis_Deals_RestController` classes, the `$orbis_deals_plugin` global and the global hook callback functions.
+- The global `orbis_deal_*` template functions, use the `Deal` class and the `Status` enum instead.
 
 ## [1.0.0]
 

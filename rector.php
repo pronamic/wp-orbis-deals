@@ -18,7 +18,6 @@ return RectorConfig::configure()
 			__DIR__ . '/admin',
 			__DIR__ . '/psr-4',
 			__DIR__ . '/templates',
-			__DIR__ . '/functions.php',
 			__DIR__ . '/orbis-deals.php',
 		]
 	)
