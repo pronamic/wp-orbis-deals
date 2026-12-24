@@ -18,8 +18,8 @@
 	},
 	"dependencies": {},
 	"devDependencies": {
-		"@wordpress/env": "^12.2.0",
-		"@wordpress/scripts": "^37.1.0"
+		"@wordpress/env": "^12.4.1",
+		"@wordpress/scripts": "^38.0.1"
 	},
 	"prettier": "@wordpress/prettier-config",
 	"scripts": {
