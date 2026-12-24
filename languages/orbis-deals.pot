@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-05T18:39:16+00:00\n"
+"POT-Creation-Date: 2026-12-24T14:31:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: orbis-deals\n"
@@ -45,15 +45,16 @@ msgstr ""
 
 #: admin/meta-box-deal-details.php:29
 #: includes/post.php:220
-#: templates/archive-orbis_deal.php:34
+#: templates/archive-orbis_deal.php:62
 #: templates/deal-details.php:39
 msgid "Price"
 msgstr ""
 
 #: admin/meta-box-deal-details.php:37
 #: includes/post.php:221
-#: templates/archive-orbis_deal.php:35
+#: templates/archive-orbis_deal.php:63
 #: templates/deal-details.php:44
+#: templates/search-form.php:115
 msgid "Status"
 msgstr ""
 
@@ -141,7 +142,7 @@ msgstr ""
 
 #: classes/orbis-deals-plugin.php:41
 #: includes/post.php:219
-#: templates/archive-orbis_deal.php:32
+#: templates/archive-orbis_deal.php:60
 #: templates/deal-details.php:29
 msgid "Organization"
 msgstr ""
@@ -193,18 +194,6 @@ msgstr ""
 
 #: classes/orbis-deals-plugin.php:75
 msgid "Add New Person"
-msgstr ""
-
-#: includes/functions.php:10
-msgid "Pending"
-msgstr ""
-
-#: includes/functions.php:11
-msgid "Won"
-msgstr ""
-
-#: includes/functions.php:12
-msgid "Lost"
 msgstr ""
 
 #: includes/post.php:12
@@ -262,12 +251,14 @@ msgid "The deal '%1$s' was marked '%2$s' by %3$s."
 msgstr ""
 
 #: includes/post.php:218
-#: templates/archive-orbis_deal.php:33
+#: templates/archive-orbis_deal.php:61
+#: templates/search-form.php:44
 msgid "Title"
 msgstr ""
 
 #: includes/post.php:222
-#: templates/archive-orbis_deal.php:36
+#: templates/archive-orbis_deal.php:64
+#: templates/search-form.php:49
 msgid "Author"
 msgstr ""
 
@@ -276,7 +267,7 @@ msgid "Comments"
 msgstr ""
 
 #: includes/post.php:224
-#: templates/archive-orbis_deal.php:31
+#: templates/archive-orbis_deal.php:59
 msgid "Date"
 msgstr ""
 
@@ -309,7 +300,19 @@ msgstr ""
 msgid "Recurrence."
 msgstr ""
 
-#: templates/archive-orbis_deal.php:37
+#: psr-4/Status.php:36
+msgid "Pending"
+msgstr ""
+
+#: psr-4/Status.php:37
+msgid "Won"
+msgstr ""
+
+#: psr-4/Status.php:38
+msgid "Lost"
+msgstr ""
+
+#: templates/archive-orbis_deal.php:65
 msgid "Actions"
 msgstr ""
 
@@ -326,22 +329,62 @@ msgstr ""
 msgid "One-time"
 msgstr ""
 
-#: templates/deals-stats.php:98
-msgid "of the deals have been won"
+#: templates/deals-stats.php:30
+msgid "Last 12 months"
 msgstr ""
 
-#: templates/deals-stats.php:109
+#. translators: %s: Date.
+#: templates/deals-stats.php:35
+#, php-format
+msgid "Since %s"
+msgstr ""
+
+#: templates/deals-stats.php:98
 msgid "Won deals"
 msgstr ""
 
-#: templates/deals-stats.php:114
-msgid "Lost deals"
-msgstr ""
-
-#: templates/deals-stats.php:119
+#: templates/deals-stats.php:103
 msgid "Pending deals"
 msgstr ""
 
-#: templates/deals-stats.php:124
+#: templates/deals-stats.php:108
+msgid "Lost deals"
+msgstr ""
+
+#: templates/deals-stats.php:125
 msgid "Total amount open"
+msgstr ""
+
+#: templates/deals-stats.php:135
+msgid "of the deals have been won"
+msgstr ""
+
+#: templates/search-form.php:29
+msgid "Newest first"
+msgstr ""
+
+#: templates/search-form.php:34
+msgid "Oldest first"
+msgstr ""
+
+#: templates/search-form.php:39
+msgid "Recently modified"
+msgstr ""
+
+#: templates/search-form.php:80
+#: templates/search-form.php:82
+#: templates/search-form.php:84
+msgid "Search"
+msgstr ""
+
+#: templates/search-form.php:90
+msgid "Sort by…"
+msgstr ""
+
+#: templates/search-form.php:118
+msgid "— Select Status —"
+msgstr ""
+
+#: templates/search-form.php:127
+msgid "Filter"
 msgstr ""

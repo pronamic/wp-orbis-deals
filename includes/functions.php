@@ -1,16 +1,20 @@
 <?php
 
+use Pronamic\Orbis\Deals\Status;
+
 /**
  * Get array of available statuses.
  *
  * @return array
  */
 function orbis_deal_get_statuses() {
-	return array(
-		'pending' => __( 'Pending', 'orbis-deals' ),
-		'won'     => __( 'Won', 'orbis-deals' ),
-		'lost'    => __( 'Lost', 'orbis-deals' ),
-	);
+	$statuses = array();
+
+	foreach ( Status::cases() as $status ) {
+		$statuses[ $status->value ] = $status->label();
+	}
+
+	return $statuses;
 }
 
 function orbis_deal_get_status_label( $status ) {

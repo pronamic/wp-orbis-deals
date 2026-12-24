@@ -8,6 +8,7 @@
  * @package   Pronamic\Orbis\Deals
  */
 
+use Pronamic\Orbis\Deals\Status;
 use Pronamic\WordPress\Money\Money;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -24,9 +25,17 @@ $date_query = [
 $date = \filter_input( INPUT_GET, 'date', FILTER_UNSAFE_RAW );
 $date = \is_string( $date ) ? \sanitize_text_field( \wp_unslash( $date ) ) : '';
 
-$date_parts = \explode( '-', $date );
+$date_parts = \array_map( 'intval', \explode( '-', $date ) );
 
-if ( 3 === \count( $date_parts ) ) {
+$period_label = \__( 'Last 12 months', 'orbis-deals' );
+
+if ( 3 === \count( $date_parts ) && \checkdate( $date_parts[1], $date_parts[2], $date_parts[0] ) ) {
+	$period_label = \sprintf(
+		/* translators: %s: Date. */
+		\__( 'Since %s', 'orbis-deals' ),
+		\date_i18n( \get_option( 'date_format' ), \gmmktime( 0, 0, 0, $date_parts[1], $date_parts[2], $date_parts[0] ) )
+	);
+
 	$date_query = [
 		[
 			'after'     => [
@@ -39,7 +48,7 @@ if ( 3 === \count( $date_parts ) ) {
 	];
 }
 
-$get_deal_ids = static function ( string $status ) use ( $date_query ): array {
+$get_deal_ids = static function ( Status $status ) use ( $date_query ): array {
 	$query = new WP_Query(
 		[
 			'post_type'              => 'orbis_deal',
@@ -51,7 +60,7 @@ $get_deal_ids = static function ( string $status ) use ( $date_query ): array {
 			'meta_query'             => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 				[
 					'key'   => '_orbis_deal_status',
-					'value' => $status,
+					'value' => $status->value,
 				],
 			],
 		]
@@ -60,11 +69,11 @@ $get_deal_ids = static function ( string $status ) use ( $date_query ): array {
 	return \array_map( 'intval', $query->posts );
 };
 
-$pending_deal_ids = $get_deal_ids( 'pending' );
+$pending_deal_ids = $get_deal_ids( Status::Pending );
 
 $pending_deals = \count( $pending_deal_ids );
-$won_deals     = \count( $get_deal_ids( 'won' ) );
-$lost_deals    = \count( $get_deal_ids( 'lost' ) );
+$won_deals     = \count( $get_deal_ids( Status::Won ) );
+$lost_deals    = \count( $get_deal_ids( Status::Lost ) );
 
 $total_deals = $pending_deals + $won_deals + $lost_deals;
 
@@ -84,46 +93,79 @@ foreach ( $pending_deal_ids as $pending_deal_id ) {
 
 $total_amount = new Money( $total_amount, 'EUR' );
 
+$bars = [
+	[
+		'label' => \__( 'Won deals', 'orbis-deals' ),
+		'count' => $won_deals,
+		'color' => Status::Won->color(),
+	],
+	[
+		'label' => \__( 'Pending deals', 'orbis-deals' ),
+		'count' => $pending_deals,
+		'color' => Status::Pending->color(),
+	],
+	[
+		'label' => \__( 'Lost deals', 'orbis-deals' ),
+		'count' => $lost_deals,
+		'color' => Status::Lost->color(),
+	],
+];
+
+$tiles = [];
+
+foreach ( $bars as $bar ) {
+	$tiles[] = [
+		'label' => $bar['label'],
+		'value' => \number_format_i18n( $bar['count'] ),
+		'color' => $bar['color'],
+	];
+}
+
+$tiles[] = [
+	'label' => \__( 'Total amount open', 'orbis-deals' ),
+	'value' => $total_amount->format_i18n(),
+	'color' => '',
+];
+
 ?>
-<div class="card">
+<div class="card mb-4">
 	<div class="card-body">
-		<div class="row">
-			<div class="col-md-12">
-				<h1>
-					<?php
-
-					echo \esc_html( \number_format_i18n( $percentage ) . '%' );
-
-					?>
-					<span style="font-size: 16px; font-weight: normal;"><?php \esc_html_e( 'of the deals have been won', 'orbis-deals' ); ?></span>
-				</h1>
-
-				<div class="progress" role="progressbar" aria-valuenow="<?php echo \esc_attr( (string) $percentage ); ?>" aria-valuemin="0" aria-valuemax="100">
-					<div class="progress-bar progress-bar-striped progress-bar-animated" style="width: <?php echo \esc_attr( (string) $percentage ); ?>%;"></div>
-				</div>
-			</div>
+		<div class="d-flex flex-wrap align-items-baseline gap-2 mb-2">
+			<span class="display-6 fw-semibold"><?php echo \esc_html( \number_format_i18n( $percentage ) . '%' ); ?></span>
+			<span class="text-body-secondary"><?php \esc_html_e( 'of the deals have been won', 'orbis-deals' ); ?></span>
+			<span class="small text-body-secondary ms-auto"><?php echo \esc_html( $period_label ); ?></span>
 		</div>
 
-		<div class="row mt-3">
-			<div class="col-md-3">
-				<p><?php \esc_html_e( 'Won deals', 'orbis-deals' ); ?></p>
-				<h1><?php echo \esc_html( \number_format_i18n( $won_deals ) ); ?></h1>
-			</div>
+		<div class="progress-stacked mb-4" style="height: 0.75rem;">
+			<?php
 
-			<div class="col-md-3">
-				<p><?php \esc_html_e( 'Lost deals', 'orbis-deals' ); ?></p>
-				<h1><?php echo \esc_html( \number_format_i18n( $lost_deals ) ); ?></h1>
-			</div>
+			foreach ( $bars as $bar ) :
+				$bar_percentage = ( $total_deals > 0 ) ? $bar['count'] / $total_deals * 100 : 0;
+				$bar_label      = $bar['label'] . ': ' . \number_format_i18n( $bar_percentage ) . '%';
 
-			<div class="col-md-3">
-				<p><?php \esc_html_e( 'Pending deals', 'orbis-deals' ); ?></p>
-				<h1><?php echo \esc_html( \number_format_i18n( $pending_deals ) ); ?></h1>
-			</div>
+				?>
+				<div class="progress" role="progressbar" style="height: 0.75rem; width: <?php echo \esc_attr( (string) \round( $bar_percentage, 2 ) ); ?>%;" aria-label="<?php echo \esc_attr( $bar_label ); ?>" aria-valuenow="<?php echo \esc_attr( (string) \round( $bar_percentage ) ); ?>" aria-valuemin="0" aria-valuemax="100" title="<?php echo \esc_attr( $bar_label ); ?>">
+					<div class="progress-bar bg-<?php echo \esc_attr( $bar['color'] ); ?>"></div>
+				</div>
+			<?php endforeach; ?>
+		</div>
 
-			<div class="col-md-3">
-				<p><?php \esc_html_e( 'Total amount open', 'orbis-deals' ); ?></p>
-				<h1><?php echo \esc_html( $total_amount->format_i18n() ); ?></h1>
-			</div>
+		<div class="row g-3">
+			<?php foreach ( $tiles as $tile ) : ?>
+
+				<div class="col-6 col-md-3">
+					<div class="small text-body-secondary d-flex align-items-center gap-2">
+						<?php if ( '' !== $tile['color'] ) : ?>
+							<span class="d-inline-block rounded-circle bg-<?php echo \esc_attr( $tile['color'] ); ?>" style="width: 0.625rem; height: 0.625rem;" aria-hidden="true"></span>
+						<?php endif; ?>
+
+						<?php echo \esc_html( $tile['label'] ); ?>
+					</div>
+
+					<div class="fs-3 fw-semibold"><?php echo \esc_html( $tile['value'] ); ?></div>
+				</div>
+
+			<?php endforeach; ?>
 		</div>
 	</div>
 </div>
