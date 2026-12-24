@@ -13,6 +13,9 @@ if ( null === $orbis_deal || 0 === count( $orbis_deal->lines ) ) {
 
 $total = new Money();
 
+// Euro sign and amount, separated by a non-breaking space.
+$money_format = "%1\$s\u{00A0}%2\$s";
+
 ?>
 <table class="table table-striped table-sm">
 	<thead>
@@ -58,10 +61,10 @@ $total = new Money();
 					<?php echo \esc_html( number_format_i18n( $line->quantity ) ); ?> ×
 				</td>
 				<td>
-					<?php echo \esc_html( $line_amount->format_i18n() ); ?>
+					<?php echo \esc_html( $line_amount->format_i18n( $money_format ) ); ?>
 				</td>
 				<td>
-					<?php echo \esc_html( $line_total->format_i18n() ); ?>
+					<?php echo \esc_html( $line_total->format_i18n( $money_format ) ); ?>
 				</td>
 				<td>
 					<?php
@@ -99,7 +102,7 @@ $total = new Money();
 			<td></td>
 			<td></td>
 			<td>
-				<?php echo \esc_html( $total->format_i18n() ); ?>
+				<?php echo \esc_html( $total->format_i18n( $money_format ) ); ?>
 			</td>
 			<td></td>
 		</tr>

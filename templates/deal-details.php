@@ -1,5 +1,7 @@
 <?php
 
+use Pronamic\WordPress\Money\Money;
+
 global $wpdb, $post, $wp_query;
 
 $organization_id = get_post_meta( $post->ID, '_orbis_deal_organization_id', true );
@@ -10,6 +12,11 @@ if ( function_exists( 'p2p_type' ) ) {
 	p2p_type( 'orbis_deals_to_organizations' )->each_connected( $wp_query, array(), 'organizations' );
 	p2p_type( 'orbis_deals_to_persons' )->each_connected( $wp_query, array(), 'persons' );
 }
+
+$deal_price = orbis_deal_get_the_price();
+
+// Euro sign and amount, separated by a non-breaking space.
+$money_format = "%1\$s\u{00A0}%2\$s";
 
 $url_agreement_form = add_query_arg(
 	[
@@ -38,7 +45,7 @@ $url_agreement_form = add_query_arg(
 
 				<dt><?php esc_html_e( 'Price', 'orbis-deals' ); ?></dt>
 				<dd>
-					<?php orbis_deal_the_price(); ?>
+					<?php echo \esc_html( '' === $deal_price ? '' : ( new Money( $deal_price, 'EUR' ) )->format_i18n( $money_format ) ); ?>
 				</dd>
 
 				<dt><?php esc_html_e( 'Status', 'orbis-deals' ); ?></dt>
