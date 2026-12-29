@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Pronamic <info@pronamic.nl>\n"
 "Last-Translator: Remco Tolsma <info@remcotolsma.nl>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-24T14:48:12+00:00\n"
+"PO-Revision-Date: 2026-12-29T13:07:27+00:00\n"
 "POT-Creation-Date: 2023-10-13T09:16:49+00:00\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: Orbis Deals\n"
@@ -50,6 +50,7 @@ msgstr "Organisatie-ID"
 #: admin/meta-box-deal-details.php:45
 #: psr-4/AbilitiesController.php:907
 #: psr-4/AdminController.php:182
+#: psr-4/MailingsController.php:41
 #: templates/archive-orbis_deal.php:66
 #: templates/deal-details.php:98
 msgid "Price"
@@ -322,7 +323,7 @@ msgstr "Titel"
 
 #: psr-4/AbilitiesController.php:906
 #: psr-4/AdminController.php:181
-#: psr-4/Plugin.php:136
+#: psr-4/Plugin.php:137
 #: templates/archive-orbis_deal.php:64
 #: templates/deal-details.php:82
 msgid "Organization"
@@ -432,133 +433,133 @@ msgstr "%1$s: %2$s"
 msgid "The change of post %d was saved, but the comment that logs the change could not be added. Do not repeat the change."
 msgstr "De wijziging van bericht %d is opgeslagen, maar de reactie die de wijziging vastlegt kon niet worden toegevoegd. Voer de wijziging niet opnieuw uit."
 
-#: psr-4/Plugin.php:76
-#: psr-4/Plugin.php:89
-#: psr-4/Plugin.php:132
-#: psr-4/Plugin.php:154
-msgid "Deals"
-msgstr "Deals"
-
-#: psr-4/Plugin.php:78
-msgctxt "post type general name"
+#: psr-4/Plugin.php:77
+#: psr-4/Plugin.php:90
+#: psr-4/Plugin.php:133
+#: psr-4/Plugin.php:155
 msgid "Deals"
 msgstr "Deals"
 
 #: psr-4/Plugin.php:79
+msgctxt "post type general name"
+msgid "Deals"
+msgstr "Deals"
+
+#: psr-4/Plugin.php:80
 msgctxt "post type singular name"
 msgid "Deal"
 msgstr "Deal"
 
-#: psr-4/Plugin.php:80
+#: psr-4/Plugin.php:81
 msgid "Add New"
 msgstr "Nieuwe deal"
 
-#: psr-4/Plugin.php:81
-#: psr-4/Plugin.php:121
+#: psr-4/Plugin.php:82
+#: psr-4/Plugin.php:122
 msgid "Add New Deal"
 msgstr "Nieuwe deal toevoegen"
 
-#: psr-4/Plugin.php:82
+#: psr-4/Plugin.php:83
 msgid "Edit Deal"
 msgstr "Deal bewerken"
 
-#: psr-4/Plugin.php:83
-#: psr-4/Plugin.php:120
+#: psr-4/Plugin.php:84
+#: psr-4/Plugin.php:121
 msgid "New Deal"
 msgstr "Nieuwe deal"
 
-#: psr-4/Plugin.php:84
+#: psr-4/Plugin.php:85
 msgid "View Deal"
 msgstr "Deal bekijken"
 
-#: psr-4/Plugin.php:85
+#: psr-4/Plugin.php:86
 msgid "Search Deals"
 msgstr "Deals zoeken"
 
-#: psr-4/Plugin.php:86
+#: psr-4/Plugin.php:87
 msgid "No deals found"
 msgstr "Geen deals gevonden"
 
-#: psr-4/Plugin.php:87
+#: psr-4/Plugin.php:88
 msgid "No deals found in Trash"
 msgstr "Geen deals gevonden in de prullenbak"
 
-#: psr-4/Plugin.php:88
+#: psr-4/Plugin.php:89
 msgid "Parent Deals:"
 msgstr "Bovenliggende deal:"
 
-#: psr-4/Plugin.php:103
+#: psr-4/Plugin.php:104
 msgctxt "slug"
 msgid "deals"
 msgstr "deals"
 
-#: psr-4/Plugin.php:116
+#: psr-4/Plugin.php:117
 msgid "Deal"
 msgstr "Deal"
 
-#: psr-4/Plugin.php:117
+#: psr-4/Plugin.php:118
 msgid "Search deal"
 msgstr "Zoek deal"
 
-#: psr-4/Plugin.php:118
+#: psr-4/Plugin.php:119
 msgid "No deals found."
 msgstr "Geen deals gevonden."
 
-#: psr-4/Plugin.php:119
+#: psr-4/Plugin.php:120
 msgid "Add Deal"
 msgstr "Deal toevoegen"
 
-#: psr-4/Plugin.php:131
+#: psr-4/Plugin.php:132
 #: templates/deal-details.php:115
 msgid "Organizations"
 msgstr "Organisaties"
 
-#: psr-4/Plugin.php:137
+#: psr-4/Plugin.php:138
 msgid "Search organization"
 msgstr "Organisatie zoeken"
 
-#: psr-4/Plugin.php:138
+#: psr-4/Plugin.php:139
 msgid "No organizations found."
 msgstr "Geen organisaties gevonden."
 
-#: psr-4/Plugin.php:139
+#: psr-4/Plugin.php:140
 msgid "Add Organization"
 msgstr "Organisatie toevoegen"
 
-#: psr-4/Plugin.php:140
+#: psr-4/Plugin.php:141
 msgid "New Organization"
 msgstr "Nieuwe organisatie"
 
-#: psr-4/Plugin.php:141
+#: psr-4/Plugin.php:142
 msgid "Add New Organization"
 msgstr "Nieuwe organisatie toevoegen"
 
-#: psr-4/Plugin.php:153
+#: psr-4/Plugin.php:154
 #: templates/deal-details.php:135
 msgid "Persons"
 msgstr "Personen"
 
-#: psr-4/Plugin.php:158
+#: psr-4/Plugin.php:159
 msgid "Person"
 msgstr "Persoon"
 
-#: psr-4/Plugin.php:159
+#: psr-4/Plugin.php:160
 msgid "Search person"
 msgstr "Zoek persoon"
 
-#: psr-4/Plugin.php:160
+#: psr-4/Plugin.php:161
 msgid "No persons found."
 msgstr "Geen personen gevonden."
 
-#: psr-4/Plugin.php:161
+#: psr-4/Plugin.php:162
 msgid "Add Person"
 msgstr "Persoon toevoegen"
 
-#: psr-4/Plugin.php:162
+#: psr-4/Plugin.php:163
 msgid "New Person"
 msgstr "Nieuwe persoon"
 
-#: psr-4/Plugin.php:163
+#: psr-4/Plugin.php:164
 msgid "Add New Person"
 msgstr "Nieuwe persoon toevoegen"
 

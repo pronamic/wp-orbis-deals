@@ -56,6 +56,7 @@ final class Plugin {
 		new StatusCommentController();
 		new RestController();
 		new TemplateController();
+		new MailingsController();
 
 		( new AbilitiesController() )->setup();
 

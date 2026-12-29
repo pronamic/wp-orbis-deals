@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Price column for deals in the Recent Posts Table block of the Orbis Mailings plugin.
 - Abilities for the Orbis MCP Server: `orbis-deals/search`, `orbis-deals/get`, `orbis-deals/create` and `orbis-deals/update`.
 - Every change made through an ability is logged as a comment on the deal, with the AI provider and model. The `ai` input is required.
 - Deals support revisions.
